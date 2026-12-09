@@ -115,7 +115,7 @@ public class ListConverterViewModel : BindableBase, INotifyDataErrorInfo
     {
         if (SelectedPlugin != null)
         {
-            var newPluginBox = new PluginParameterBoxViewModel(SelectedPlugin, _eventAggregator)
+            var newPluginBox = new PluginParameterBoxViewModel(SelectedPlugin)
             {
                 IsDeletable = true,
                 IsMovable = true,
@@ -151,6 +151,7 @@ public class ListConverterViewModel : BindableBase, INotifyDataErrorInfo
     private void DeletePluginBox(PluginParameterBoxViewModel box)
     {
         PluginBoxes.Remove(box);
+        UpdatePluginBoxMovability();
     }
 
     private void ResetPluginBox()
@@ -160,8 +161,12 @@ public class ListConverterViewModel : BindableBase, INotifyDataErrorInfo
 
     private void SetInputFromClipboard()
     {
+        if (!ClipboardHelper.TryGetText(out var clipboardText))
+        {
+            return;
+        }
+
         ClearItems();
-        var clipboardText = Clipboard.GetText();
 
         if (string.IsNullOrEmpty(clipboardText))
         {
@@ -184,7 +189,7 @@ public class ListConverterViewModel : BindableBase, INotifyDataErrorInfo
             sb.AppendLine(item.Output);
         }
 
-        Clipboard.SetText(sb.ToString());
+        ClipboardHelper.TrySetText(sb.ToString());
     }
 
     private void ConvertAll()

@@ -1,4 +1,5 @@
 ﻿using System;
+using StarmyKnife.Helpers;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -82,9 +83,8 @@ namespace StarmyKnife.UserControls.Views
                 textToCopy =  string.Empty;
             }
 
-            if (!string.IsNullOrEmpty(textToCopy))
+            if (!string.IsNullOrEmpty(textToCopy) && ClipboardHelper.TrySetText(textToCopy))
             {
-                Clipboard.SetText(textToCopy);
                 ShowCopiedPopup();
             }
         }

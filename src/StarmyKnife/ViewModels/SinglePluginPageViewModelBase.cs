@@ -35,7 +35,7 @@ public abstract class SinglePluginPageViewModelBase<TPlugin> : BindableBase, INo
 
         _availablePlugins = new ObservableCollection<PluginHost>(_pluginLoader.GetPlugins<TPlugin>(out string errorMessage));
         _selectedPlugin = _availablePlugins.FirstOrDefault();
-        _pluginBox = new PluginParameterBoxViewModel(_selectedPlugin, eventAggregator);
+        _pluginBox = new PluginParameterBoxViewModel(_selectedPlugin);
 
         DeletePluginBoxCommand = new DelegateCommand<PluginParameterBoxViewModel>(DeletePluginBox);
         ErrorNotificationHelper.DisplayPluginLoadError(errorMessage);
@@ -59,7 +59,7 @@ public abstract class SinglePluginPageViewModelBase<TPlugin> : BindableBase, INo
             SetProperty(ref _selectedPlugin, value);
             if (SelectedPlugin != null)
             {
-                PluginBox = new PluginParameterBoxViewModel(SelectedPlugin, _eventAggregator);
+                PluginBox = new PluginParameterBoxViewModel(SelectedPlugin);
                 OnSelectedPluginChanged();
             }
         }

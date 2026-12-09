@@ -17,8 +17,8 @@ public class ThemeSelectorService : IThemeSelectorService
     private const string SystemThemeRegistryKey = @"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize";
     private const string SystemThemeRegistryName = "AppsUseLightTheme";
 
-    private static readonly Uri CustomDarkThemeUri = new("Styles/Themes/CustomTheme.Dark.xaml", UriKind.Relative);
-    private static readonly Uri CustomLightThemeUri = new("Styles/Themes/CustomTheme.Light.xaml", UriKind.Relative);
+    private static readonly Uri CustomDarkThemeUri = new("/Styles/Themes/CustomTheme.Dark.xaml", UriKind.Relative);
+    private static readonly Uri CustomLightThemeUri = new("/Styles/Themes/CustomTheme.Light.xaml", UriKind.Relative);
 
     public ThemeSelectorService()
     {
@@ -76,10 +76,11 @@ public class ThemeSelectorService : IThemeSelectorService
 
         var appResources = Application.Current.Resources.MergedDictionaries;
 
-        var current = appResources
-            .FirstOrDefault(x => x.Source != null
-                              && x.Source.OriginalString.StartsWith("Themes/CustomTheme"));
-        if (current != null)
+        var currents = appResources
+            .Where(x => x.Source != null
+                     && x.Source.OriginalString.Contains("Themes/CustomTheme"))
+            .ToList();
+        foreach (var current in currents)
         {
             appResources.Remove(current);
         }

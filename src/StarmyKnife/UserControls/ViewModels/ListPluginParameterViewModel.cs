@@ -2,7 +2,6 @@
 using Prism.Navigation;
 using StarmyKnife.PluginInterfaces;
 using StarmyKnife.PluginInterfaces.Internal;
-using StarmyKnife.Events;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -29,11 +28,11 @@ namespace StarmyKnife.UserControls.ViewModels
             {
                 _parameter.SelectedIndex = value;
                 SetProperty(ref _selectedIndex, value);
-                _eventAggregator.GetEvent<PluginParameterChangedEvent>().Publish();
+                NotifyChanged();
             }
         }
 
-        public ListPluginParameterViewModel(ListPluginParameter parameter, IEventAggregator eventAggregator) : base(parameter, eventAggregator)
+        public ListPluginParameterViewModel(ListPluginParameter parameter, Action onChanged) : base(parameter, onChanged)
         {
             _parameter = parameter;
             _selectedIndex = _parameter.SelectedIndex;

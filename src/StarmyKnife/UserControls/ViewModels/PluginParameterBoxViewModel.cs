@@ -1,10 +1,8 @@
 ﻿using Prism.Commands;
-using Prism.Events;
 using Prism.Mvvm;
 using StarmyKnife.Core.Models;
 using StarmyKnife.PluginInterfaces;
 using StarmyKnife.PluginInterfaces.Internal;
-using StarmyKnife.Events;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -17,7 +15,6 @@ namespace StarmyKnife.UserControls.ViewModels
 {
     public class PluginParameterBoxViewModel : BindableBase
     {
-        private readonly IEventAggregator _eventAggregator;
         private readonly PluginHost _pluginHost;
         private readonly PluginParameterCollection _parameters;
         private List<PluginParameterViewModelBase> _parameterViewModels;
@@ -102,13 +99,13 @@ namespace StarmyKnife.UserControls.ViewModels
             }
         }
 
+        public event EventHandler Changed;
+
         public string HelpText => _pluginHost.HelpText;
         public bool HasHelpText => _pluginHost.HasHelpText;
 
-        public PluginParameterBoxViewModel(PluginHost pluginHost, IEventAggregator eventAggregator)
+        public PluginParameterBoxViewModel(PluginHost pluginHost)
         {
-            _eventAggregator = eventAggregator;
-            _eventAggregator.GetEvent<PluginParameterChangedEvent>().Subscribe(OnParameterChanged);
             _pluginHost = pluginHost;
             _parameters = _pluginHost.Plugin.GetParametersSchema();
             _parameterViewModels = new List<PluginParameterViewModelBase>();
@@ -118,19 +115,19 @@ namespace StarmyKnife.UserControls.ViewModels
             {
                 if (parameter is FlagPluginParameter flagParameter)
                 {
-                    _parameterViewModels.Add(new FlagPluginParameterViewModel(flagParameter, eventAggregator));
+                    _parameterViewModels.Add(new FlagPluginParameterViewModel(flagParameter, OnParameterChanged));
                 }
                 else if (parameter is TextPluginParameter textParameter)
                 {
-                    _parameterViewModels.Add(new TextPluginParameterViewModel(textParameter, eventAggregator));
+                    _parameterViewModels.Add(new TextPluginParameterViewModel(textParameter, OnParameterChanged));
                 }
                 else if (parameter is ListPluginParameter listParameter)
                 {
-                    _parameterViewModels.Add(new ListPluginParameterViewModel(listParameter, eventAggregator));
+                    _parameterViewModels.Add(new ListPluginParameterViewModel(listParameter, OnParameterChanged));
                 }
                 else if (parameter is NumericPluginParameter numericParameter)
                 {
-                    _parameterViewModels.Add(new NumericPluginParameterViewModel(numericParameter, eventAggregator));
+                    _parameterViewModels.Add(new NumericPluginParameterViewModel(numericParameter, OnParameterChanged));
                 }
                 else
                 {
@@ -141,7 +138,7 @@ namespace StarmyKnife.UserControls.ViewModels
 
         private void OnParameterChanged()
         {
-           _eventAggregator.GetEvent<PluginParameterBoxChangedEvent>().Publish();
+            Changed?.Invoke(this, EventArgs.Empty);
         }
     }
 }

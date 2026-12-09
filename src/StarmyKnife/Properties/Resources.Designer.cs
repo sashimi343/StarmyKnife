@@ -133,6 +133,15 @@ namespace StarmyKnife.Properties {
         }
         
         /// <summary>
+        ///   Failed to access the clipboard. It may be in use by another application. Please try again. に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Common_ClipboardAccessFailed {
+            get {
+                return ResourceManager.GetString("Common_ClipboardAccessFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Copied! に類似しているローカライズされた文字列を検索します。
         /// </summary>
         public static string Common_CopiedToClipboardMessage {

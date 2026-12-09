@@ -1,30 +1,25 @@
-﻿using Prism.Common;
-using Prism.Events;
-using Prism.Mvvm;
-using Prism.Navigation;
+﻿using Prism.Mvvm;
 using StarmyKnife.PluginInterfaces;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace StarmyKnife.UserControls.ViewModels
 {
     public abstract class PluginParameterViewModelBase : BindableBase
     {
         private readonly IPluginParameter _pluginParameter;
-        protected readonly IEventAggregator _eventAggregator;
+        private readonly Action _onChanged;
 
         public string Name { get; }
         public string HelpText => _pluginParameter.HelpText ?? string.Empty;
         public bool HasHelpText => !string.IsNullOrWhiteSpace(_pluginParameter.HelpText);
 
-        public PluginParameterViewModelBase(IPluginParameter parameter, IEventAggregator eventAggregator)
+        public PluginParameterViewModelBase(IPluginParameter parameter, Action onChanged)
         {
             _pluginParameter = parameter;
-            _eventAggregator = eventAggregator;
+            _onChanged = onChanged;
             Name = parameter.Name;
         }
+
+        protected void NotifyChanged() => _onChanged?.Invoke();
     }
 }

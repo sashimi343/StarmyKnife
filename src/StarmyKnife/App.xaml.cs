@@ -139,12 +139,15 @@ public partial class App : PrismApplication
 
         if (WriteCrashLog(crashLogPath, e.Exception))
         {
-            MessageBox.Show($"An unhandled exception occurred. The crash log has been saved to {crashLogPath}.", "Fatal Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show($"An unhandled exception occurred. The crash log has been saved to {crashLogPath}.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
         }
         else
         {
-            MessageBox.Show("An unhandled exception occurred: " + e.Exception.ToString(), "Fatal Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show("An unhandled exception occurred: " + e.Exception.ToString(), "Error", MessageBoxButton.OK, MessageBoxImage.Error);
         }
+
+        // Keep the application running: losing all input is worse than continuing after a failed operation.
+        e.Handled = true;
     }
 
     private string[] GetFilesInPluginDirectory()

@@ -68,11 +68,7 @@
                      IsReadOnly="True"
                      FontFamily="{Binding IOFontFamily}"
                      FontSize="{Binding IOFontSize}"
-                     behaviors:CopyToClipboardOnClickBehavior.IsEnabled="{Binding ClickOutputToCopy}">
-                <i:Interaction.Behaviors>
-                    <behaviors:CopyToClipboardOnClickBehavior />
-                </i:Interaction.Behaviors>
-            </TextBox>
+                     behaviors:CopyToClipboardOnClickBehavior.IsEnabled="{Binding ClickOutputToCopy}" />
         </Grid>
     </Grid>
 </UserControl>

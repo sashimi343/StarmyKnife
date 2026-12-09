@@ -5,9 +5,13 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Input;
+using System.Windows.Media;
 
 using Microsoft.Xaml.Behaviors;
+
+using StarmyKnife.Helpers;
 
 namespace StarmyKnife.Behaviors
 {
@@ -18,7 +22,7 @@ namespace StarmyKnife.Behaviors
                 "IsEnabled",
                 typeof(bool),
                 typeof(CopyToClipboardOnClickBehavior),
-                new PropertyMetadata(true, OnIsEnabledChanged));
+                new PropertyMetadata(false, OnIsEnabledChanged));
 
         public static bool GetIsEnabled(DependencyObject obj)
             => (bool)obj.GetValue(IsEnabledProperty);
@@ -66,15 +70,33 @@ namespace StarmyKnife.Behaviors
         private void AssociatedObject_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
             TextBox textBox = AssociatedObject;
-            if (textBox != null)
+            if (textBox == null || IsInsideScrollBar(e.OriginalSource as DependencyObject, textBox))
             {
-                textBox.Focus();
-                textBox.SelectAll();
-
-                Clipboard.SetText(textBox.Text);
-
-                e.Handled = true;
+                return;
             }
+
+            textBox.Focus();
+            textBox.SelectAll();
+
+            if (!string.IsNullOrEmpty(textBox.Text))
+            {
+                ClipboardHelper.TrySetText(textBox.Text);
+            }
+
+            e.Handled = true;
+        }
+
+        private static bool IsInsideScrollBar(DependencyObject source, TextBox textBox)
+        {
+            while (source is Visual && source != textBox)
+            {
+                if (source is ScrollBar)
+                {
+                    return true;
+                }
+                source = VisualTreeHelper.GetParent(source);
+            }
+            return false;
         }
     }
 }

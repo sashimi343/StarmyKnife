@@ -25,8 +25,8 @@ public class GeneratorViewModel : SinglePluginPageViewModelBase<IGenerator>
 
     public GeneratorViewModel(IPluginLoaderService pluginLoader, IEventAggregator eventAggregator, UserSettings userSettings) : base(pluginLoader, eventAggregator)
     {
+        GenerateCommand = new DelegateCommand(Generate, () => !HasErrors);
         NumberOfGeneration = 1;
-        GenerateCommand = new DelegateCommand(Generate);
         _userSettings = userSettings;
 
         EventAggregator.GetEvent<UserSettingsChangedEvent>().Subscribe(OnUserSettingsChanged);
@@ -43,7 +43,7 @@ public class GeneratorViewModel : SinglePluginPageViewModelBase<IGenerator>
         }
         set
         {
-            if (value < 0)
+            if (value < 1)
             {
                 Errors.SetErrorsIfChanged(nameof(NumberOfGeneration), Properties.Resources.Common_MustBeGreaterThanOrEqualsTo, Properties.Resources.Generator_NumberOfGeneration, 1);
             }
@@ -52,6 +52,8 @@ public class GeneratorViewModel : SinglePluginPageViewModelBase<IGenerator>
                 Errors.ClearErrors(nameof(NumberOfGeneration));
                 SetProperty(ref _numberOfGeneration, value);
             }
+
+            GenerateCommand.RaiseCanExecuteChanged();
 
         }
     }
@@ -99,6 +101,9 @@ public class GeneratorViewModel : SinglePluginPageViewModelBase<IGenerator>
                 break;
             case nameof(_userSettings.IOFontSize):
                 RaisePropertyChanged(nameof(IOFontSize));
+                break;
+            case nameof(_userSettings.ClickOutputToCopy):
+                RaisePropertyChanged(nameof(ClickOutputToCopy));
                 break;
             default:
                 break;

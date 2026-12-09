@@ -91,7 +91,6 @@ public class ChainConverterViewModel : BindableBase, INotifyDataErrorInfo
     {
         _userSettings = userSettings;
         _eventAggregator = eventAggregator;
-        _eventAggregator.GetEvent<PluginParameterBoxChangedEvent>().Subscribe(CheckAutoConvert);
         _eventAggregator.GetEvent<UserSettingsChangedEvent>().Subscribe(OnUserSettingsChanged);
         _errors = new ErrorsContainer<string>(OnErrorsChanged);
         _pluginLoader = pluginLoader;
@@ -126,12 +125,13 @@ public class ChainConverterViewModel : BindableBase, INotifyDataErrorInfo
     {
         if (SelectedPlugin != null)
         {
-            var newPluginBox = new PluginParameterBoxViewModel(SelectedPlugin, _eventAggregator)
+            var newPluginBox = new PluginParameterBoxViewModel(SelectedPlugin)
             {
                 IsDeletable = true,
                 IsMovable = true,
                 IsDisablable = true,
             };
+            newPluginBox.Changed += OnPluginBoxChanged;
             PluginBoxes.Add(newPluginBox);
             UpdatePluginBoxMovability();
             CheckAutoConvert();
@@ -164,6 +164,7 @@ public class ChainConverterViewModel : BindableBase, INotifyDataErrorInfo
 
     private void DeletePluginBox(PluginParameterBoxViewModel box)
     {
+        box.Changed -= OnPluginBoxChanged;
         PluginBoxes.Remove(box);
         UpdatePluginBoxMovability();
         CheckAutoConvert();
@@ -214,6 +215,8 @@ public class ChainConverterViewModel : BindableBase, INotifyDataErrorInfo
 
     }
 
+    private void OnPluginBoxChanged(object sender, EventArgs e) => CheckAutoConvert();
+
     private void CheckAutoConvert()
     {
         if (AutoConvertEnabled)
@@ -230,6 +233,10 @@ public class ChainConverterViewModel : BindableBase, INotifyDataErrorInfo
 
     private void ResetPluginBox()
     {
+        foreach (var box in PluginBoxes)
+        {
+            box.Changed -= OnPluginBoxChanged;
+        }
         PluginBoxes.Clear();
         CheckAutoConvert();
     }

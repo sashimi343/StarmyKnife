@@ -1,6 +1,5 @@
 ﻿using Prism.Events;
 using StarmyKnife.PluginInterfaces.Internal;
-using StarmyKnife.Events;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -24,11 +23,11 @@ namespace StarmyKnife.UserControls.ViewModels
             {
                 _parameter.Value = value;
                 SetProperty(ref _value, value);
-                _eventAggregator.GetEvent<PluginParameterChangedEvent>().Publish();
+                NotifyChanged();
             }
         }
 
-        public NumericPluginParameterViewModel(NumericPluginParameter parameter, IEventAggregator eventAggregator) : base(parameter, eventAggregator)
+        public NumericPluginParameterViewModel(NumericPluginParameter parameter, Action onChanged) : base(parameter, onChanged)
         {
             _parameter = parameter;
             Value = parameter.Value;
