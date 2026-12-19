@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 
 ## [Unreleased]
 
+### Fixed
+
+* The main window could not be moved by dragging the title bar on .NET 10. Update MahApps.Metro from 2.4.10 to 2.4.11.
+
 ## [1.2.2.0] - 2026-11-14
 
 ### Changed
