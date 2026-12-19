@@ -1,0 +1,12 @@
+<Project>
+
+  <PropertyGroup>
+    <!-- The version of the application (StarmyKnife, StarmyKnife.Core). Updated by scripts/Release.cs prepare.
+         StarmyKnife.PluginInterfaces overrides it with its own version as a NuGet package. -->
+    <Version>1.2.3.0</Version>
+    <Authors>Kohei Kakimoto</Authors>
+    <Company>Kohei Kakimoto</Company>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+
+</Project>

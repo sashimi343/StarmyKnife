@@ -1,0 +1,20 @@
+# Categories of the generated release notes, used by scripts/Release.cs prepare to draft CHANGELOG.md.
+# Every pull request has exactly one of the labels added, changed, fixed and internal (checked by pr-labels.yml)
+changelog:
+  exclude:
+    labels:
+      - internal
+  categories:
+    - title: Added
+      labels:
+        - added
+    - title: Changed
+      labels:
+        - changed
+    - title: Fixed
+      labels:
+        - fixed
+    # Pull requests without the labels (should not happen). Move them to a category when editing the release pull request
+    - title: Other
+      labels:
+        - '*'

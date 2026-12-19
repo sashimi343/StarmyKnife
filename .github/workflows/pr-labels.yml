@@ -1,0 +1,24 @@
+name: PR labels
+
+# Separate from ci.yml, so that changing the labels does not run the build
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, labeled, unlabeled]
+
+permissions: {}
+
+jobs:
+  # A required status check of the main branch ruleset. The label decides the category in CHANGELOG.md (.github/release.yml)
+  pr-labels:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check that exactly one change type label is set
+        env:
+          LABELS: ${{ toJSON(github.event.pull_request.labels.*.name) }}
+        run: |
+          count=$(jq '[.[] | select(. == "added" or . == "changed" or . == "fixed" or . == "internal")] | length' <<< "$LABELS")
+          if [ "$count" -ne 1 ]; then
+            echo "::error::Set exactly one of the labels added, changed, fixed and internal (found $count)"
+            exit 1
+          fi

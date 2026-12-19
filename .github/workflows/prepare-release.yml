@@ -1,0 +1,86 @@
+name: Prepare release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to release (4 numbers, e.g. 1.3.0.0)'
+        required: true
+        type: string
+
+# All writes use the GitHub App token, so that the pull request created here triggers the CI
+permissions: {}
+
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ inputs.version }}
+      BRANCH: release/v${{ inputs.version }}
+    steps:
+      - uses: actions/create-github-app-token@v3
+        id: app
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+
+      - uses: actions/checkout@v7
+        with:
+          token: ${{ steps.app.outputs.token }}
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Fail if the branch already exists
+        run: |
+          if git ls-remote --exit-code --heads origin "$BRANCH" > /dev/null; then echo "::error::$BRANCH already exists"; exit 1; fi
+
+      # Validates the version (4 numbers, greater than every tag) before anything is written,
+      # then updates Directory.Build.props and drafts the section of CHANGELOG.md from the merged pull requests
+      - run: dotnet run scripts/Release.cs -- prepare "$VERSION"
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+
+      - name: Push the release branch
+        run: |
+          user_id=$(gh api "/users/${APP_SLUG}[bot]" --jq .id)
+          git config user.name "${APP_SLUG}[bot]"
+          git config user.email "${user_id}+${APP_SLUG}[bot]@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          git commit -am "Release v$VERSION"
+          git push origin "$BRANCH"
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          APP_SLUG: ${{ steps.app.outputs.app-slug }}
+
+      - name: Create the pull request
+        run: |
+          cat > "$RUNNER_TEMP/body.md" << EOF
+          <!-- I want to review in Japanese. -->
+
+          ## 概要
+          v$VERSION のリリースを行う。
+
+          ## 背景・目的
+          Prepare release ワークフローで作成したリリース用の Pull Request。マージすると release.yml がビルドと GitHub Release の作成（タグの作成を含む）を行う。
+
+          ## 変更内容
+          \`scripts/Release.cs prepare\` で次のファイルを更新した。
+          - \`Directory.Build.props\` の Version
+          - \`CHANGELOG.md\` に v$VERSION の節を追加（前回のタグ以降にマージした Pull Request のタイトルとラベルから作成した下書き）
+
+          ## 他機能への影響
+          他機能への影響なし
+
+          ## テスト観点・方法
+          CI（\`scripts/Release.cs check --pr\` を含む）で確認する。
+
+          ## レビューで見てほしい点
+          - \`CHANGELOG.md\` の v$VERSION の節（利用者向けの文に直し、必要なら項目を分割・統合する。この節がそのままリリースノートになる）
+          - README（\`README.md\`、\`README.ja.md\`）と \`docs/\` が新しい機能に追いついているか
+          EOF
+          gh pr create --base main --head "$BRANCH" --title "Release v$VERSION" --label internal --body-file "$RUNNER_TEMP/body.md"
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
