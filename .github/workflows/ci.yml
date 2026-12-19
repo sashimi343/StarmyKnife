@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  # Static checks of the workflows (actionlint runs shellcheck on bash steps; pwsh steps are not checked)
+  actionlint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: docker://rhysd/actionlint:1.7.12
+        with:
+          args: -color
+
+      # .github/actionlint.yaml ignores the missing app-id, which would also hide a missing client-id.
+      # Counted per file, not per step (enough while client-id is used only by this action)
+      - name: Check client-id of create-github-app-token
+        shell: bash
+        run: |
+          shopt -s nullglob
+          status=0
+          for file in .github/workflows/*.yml .github/workflows/*.yaml; do
+            uses=$(grep -cE '^\s*(-\s+)?uses:\s*actions/create-github-app-token@' "$file" || true)
+            ids=$(grep -cE '^\s+client-id:' "$file" || true)
+            if [ "$uses" -ne "$ids" ]; then
+              echo "::error file=$file::actions/create-github-app-token is used $uses time(s), but client-id is given $ids time(s)"
+              status=1
+            fi
+          done
+          exit "$status"
+
+  # WPF builds only on Windows
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - run: dotnet build StarmyKnife.slnx -c Release
+
+      - run: dotnet test StarmyKnife.slnx -c Release --no-build
+
+      # Pull requests created by prepare-release.yml
+      - if: startsWith(github.head_ref, 'release/')
+        run: dotnet run scripts/Release.cs -- check --pr
+
+  # A required status check of the main branch ruleset
+  check-success:
+    if: always()
+    needs: [actionlint, build]
+    runs-on: ubuntu-latest
+    steps:
+      - if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: exit 1
