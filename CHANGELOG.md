@@ -9,6 +9,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 ### Fixed
 
 * The main window could not be moved by dragging the title bar on .NET 10. Update MahApps.Metro from 2.4.10 to 2.4.11.
+* The background of disabled plugin boxes was not applied in the light theme.
+* Custom theme resources from the previous theme remained after switching themes.
+* Changing a plugin parameter triggered conversion on other pages, or more than once.
+* The application crashed when the clipboard was locked by another application. It now shows a warning instead.
+* The application exited after an unhandled exception. It now shows the error and keeps running.
+* Generator: the count must be 1 or more, the Generate button is disabled while the input has errors, and the click-to-copy setting is now applied to the output.
+* ListConverter: the move buttons were not updated after deleting a box.
+* Click-to-copy on output text boxes copied the text when the scroll bar was clicked.
 
 ## [1.2.2.0] - 2026-11-14
 
