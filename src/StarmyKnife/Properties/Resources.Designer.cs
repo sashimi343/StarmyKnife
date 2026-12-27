@@ -115,15 +115,6 @@ namespace StarmyKnife.Properties {
         }
         
         /// <summary>
-        ///   Add に類似しているローカライズされた文字列を検索します。
-        /// </summary>
-        public static string Common_Add {
-            get {
-                return ResourceManager.GetString("Common_Add", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   ・ に類似しているローカライズされた文字列を検索します。
         /// </summary>
         public static string Common_BulletMark {
@@ -790,24 +781,6 @@ namespace StarmyKnife.Properties {
         }
         
         /// <summary>
-        ///   Move up に類似しているローカライズされた文字列を検索します。
-        /// </summary>
-        public static string PluginBox_MoveUp {
-            get {
-                return ResourceManager.GetString("PluginBox_MoveUp", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Move down に類似しているローカライズされた文字列を検索します。
-        /// </summary>
-        public static string PluginBox_MoveDown {
-            get {
-                return ResourceManager.GetString("PluginBox_MoveDown", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Remove に類似しているローカライズされた文字列を検索します。
         /// </summary>
         public static string PluginBox_Delete {
@@ -975,6 +948,24 @@ namespace StarmyKnife.Properties {
         public static string SettingsPageDescription {
             get {
                 return ResourceManager.GetString("SettingsPageDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Move に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string PluginBox_Move {
+            get {
+                return ResourceManager.GetString("PluginBox_Move", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Drag to reorder (or press Up / Down key while focused) に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string PluginBox_MoveToolTip {
+            get {
+                return ResourceManager.GetString("PluginBox_MoveToolTip", resourceCulture);
             }
         }
     }

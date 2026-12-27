@@ -282,9 +282,6 @@
   <data name="Common_NoParameters" xml:space="preserve">
     <value>No parameters</value>
   </data>
-  <data name="Common_Add" xml:space="preserve">
-    <value>Add</value>
-  </data>
   <data name="Common_CopyToClipboard" xml:space="preserve">
     <value>Copy to clipboard</value>
   </data>
@@ -360,12 +357,6 @@
   <data name="PluginBox_Enabled" xml:space="preserve">
     <value>Enable or disable this converter</value>
   </data>
-  <data name="PluginBox_MoveUp" xml:space="preserve">
-    <value>Move up</value>
-  </data>
-  <data name="PluginBox_MoveDown" xml:space="preserve">
-    <value>Move down</value>
-  </data>
   <data name="PluginBox_Delete" xml:space="preserve">
     <value>Remove</value>
   </data>
@@ -422,5 +413,11 @@
   </data>
   <data name="SettingsPageDescription" xml:space="preserve">
     <value>Changes are saved automatically</value>
+  </data>
+  <data name="PluginBox_Move" xml:space="preserve">
+    <value>Move</value>
+  </data>
+  <data name="PluginBox_MoveToolTip" xml:space="preserve">
+    <value>Drag to reorder (or press Up / Down key while focused)</value>
   </data>
 </root>

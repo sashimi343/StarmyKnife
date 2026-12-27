@@ -23,7 +23,8 @@
             <local:NumericPluginParameterView />
         </DataTemplate>
     </UserControl.Resources>
-    <Border>
+    <!-- The handle comes first in the tab order of the box, then the check box -->
+    <Border KeyboardNavigation.TabNavigation="Local">
         <Border.Style>
             <Style TargetType="Border">
                 <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.ThemeBackground}" />
@@ -49,49 +50,52 @@
         </Border.Style>
         <StackPanel>
             <DockPanel Visibility="{Binding DeleteButtonVisibility}">
-                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                    <Button Style="{StaticResource IconButtonStyle}"
-                            Command="{Binding DataContext.MoveUpPluginBoxCommand, RelativeSource={RelativeSource AncestorType=UserControl,AncestorLevel=2}, FallbackValue={x:Null}}"
-                            CommandParameter="{Binding}"
-                            Visibility="{Binding MoveButtonVisibility}"
-                            IsEnabled="{Binding CanMoveUp}"
-                            AutomationProperties.Name="{x:Static properties:Resources.PluginBox_MoveUp}"
-                            ToolTip="{x:Static properties:Resources.PluginBox_MoveUp}">
-                        <materialDesign:PackIcon Kind="ArrowUp" />
-                    </Button>
-                    <Button Style="{StaticResource IconButtonStyle}"
-                            Command="{Binding DataContext.MoveDownPluginBoxCommand, RelativeSource={RelativeSource AncestorType=UserControl,AncestorLevel=2}, FallbackValue={x:Null}}"
-                            CommandParameter="{Binding}"
-                            Visibility="{Binding MoveButtonVisibility}"
-                            IsEnabled="{Binding CanMoveDown}"
-                            AutomationProperties.Name="{x:Static properties:Resources.PluginBox_MoveDown}"
-                            ToolTip="{x:Static properties:Resources.PluginBox_MoveDown}">
-                        <materialDesign:PackIcon Kind="ArrowDown" />
-                    </Button>
-                    <Button Style="{StaticResource IconButtonStyle}"
-                            Command="{Binding DataContext.DeletePluginBoxCommand, RelativeSource={RelativeSource AncestorType=UserControl,AncestorLevel=2}, FallbackValue={x:Null}}"
-                            CommandParameter="{Binding}"
-                            Visibility="{Binding DeleteButtonVisibility}"
-                            AutomationProperties.Name="{x:Static properties:Resources.PluginBox_Delete}"
-                            ToolTip="{x:Static properties:Resources.PluginBox_Delete}">
-                        <materialDesign:PackIcon Kind="TrashCanOutline" />
-                    </Button>
-                </StackPanel>
+                <Button DockPanel.Dock="Right"
+                        Style="{StaticResource IconButtonStyle}"
+                        Command="{Binding DataContext.DeletePluginBoxCommand, RelativeSource={RelativeSource AncestorType=UserControl,AncestorLevel=2}, FallbackValue={x:Null}}"
+                        CommandParameter="{Binding}"
+                        Visibility="{Binding DeleteButtonVisibility}"
+                        AutomationProperties.Name="{x:Static properties:Resources.PluginBox_Delete}"
+                        ToolTip="{x:Static properties:Resources.PluginBox_Delete}">
+                    <materialDesign:PackIcon Kind="TrashCanOutline" />
+                </Button>
+                <Thumb Style="{StaticResource DragHandleStyle}"
+                       Visibility="{Binding MoveHandleVisibility}"
+                       Focusable="True"
+                       KeyboardNavigation.TabIndex="0"
+                       AutomationProperties.Name="{x:Static properties:Resources.PluginBox_Move}"
+                       ToolTip="{x:Static properties:Resources.PluginBox_MoveToolTip}">
+                    <Thumb.Template>
+                        <ControlTemplate TargetType="Thumb">
+                            <Border Background="Transparent" Padding="0,4,4,4">
+                                <materialDesign:PackIcon Kind="DragVertical" Width="20" Height="20" Foreground="{DynamicResource SecondaryText}" />
+                            </Border>
+                        </ControlTemplate>
+                    </Thumb.Template>
+                </Thumb>
                 <CheckBox IsChecked="{Binding IsEnabled}"
                           Visibility="{Binding DisabledCheckboxVisibility}"
                           AutomationProperties.Name="{x:Static properties:Resources.PluginBox_Enabled}"
                           ToolTip="{x:Static properties:Resources.PluginBox_Enabled}"
+                          KeyboardNavigation.TabIndex="1"
                           MinWidth="0"
                           Margin="0,0,8,0"
                           VerticalAlignment="Center" />
-                <DockPanel Background="Transparent"
-                           LastChildFill="False"
-                           ToolTip="{Binding HelpText}"
-                           ToolTipService.IsEnabled="{Binding HasHelpText}"
-                           ToolTipService.InitialShowDelay="200">
-                    <materialDesign:PackIcon DockPanel.Dock="Right" Kind="HelpCircleOutline" Style="{StaticResource HelpIconStyle}" />
-                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextWrapping="Wrap" VerticalAlignment="Center" />
-                </DockPanel>
+                <!-- The name can be dragged too: a larger target is easier to grab -->
+                <Thumb Style="{StaticResource DragHandleStyle}" AutomationProperties.Name="{Binding Name}">
+                    <Thumb.Template>
+                        <ControlTemplate TargetType="Thumb">
+                            <DockPanel Background="Transparent"
+                                       LastChildFill="False"
+                                       ToolTip="{Binding HelpText}"
+                                       ToolTipService.IsEnabled="{Binding HasHelpText}"
+                                       ToolTipService.InitialShowDelay="200">
+                                <materialDesign:PackIcon DockPanel.Dock="Right" Kind="HelpCircleOutline" Style="{StaticResource HelpIconStyle}" />
+                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextWrapping="Wrap" VerticalAlignment="Center" />
+                            </DockPanel>
+                        </ControlTemplate>
+                    </Thumb.Template>
+                </Thumb>
             </DockPanel>
             <TextBlock Text="{Binding HelpText}">
                 <TextBlock.Style>

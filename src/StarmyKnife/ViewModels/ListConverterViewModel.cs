@@ -49,8 +49,6 @@ public class ListConverterViewModel : BindableBase, INotifyDataErrorInfo
 
         _items = new ObservableCollection<ListConverterItem>();
 
-        MoveUpPluginBoxCommand = new DelegateCommand<PluginParameterBoxViewModel>(MoveUpPluginBox);
-        MoveDownPluginBoxCommand = new DelegateCommand<PluginParameterBoxViewModel>(MoveDownPluginBox);
         DeletePluginBoxCommand = new DelegateCommand<PluginParameterBoxViewModel>(DeletePluginBox);
         AddPluginCommand = new DelegateCommand(AddPluginBox, () => SelectedPlugin != null).ObservesProperty(() => SelectedPlugin);
         ResetPluginBoxCommand = new DelegateCommand(ResetPluginBox, () => PluginBoxes.Count > 0);
@@ -88,8 +86,6 @@ public class ListConverterViewModel : BindableBase, INotifyDataErrorInfo
         }
     }
 
-    public DelegateCommand<PluginParameterBoxViewModel> MoveUpPluginBoxCommand { get; }
-    public DelegateCommand<PluginParameterBoxViewModel> MoveDownPluginBoxCommand { get; }
     public DelegateCommand<PluginParameterBoxViewModel> DeletePluginBoxCommand { get; }
     public DelegateCommand AddPluginCommand { get; }
     public DelegateCommand ResetPluginBoxCommand { get; }
@@ -126,36 +122,14 @@ public class ListConverterViewModel : BindableBase, INotifyDataErrorInfo
                 IsDisablable = true,
             };
             PluginBoxes.Add(newPluginBox);
-            UpdatePluginBoxMovability();
 
             SelectedPlugin = null;
-        }
-    }
-
-    private void MoveUpPluginBox(PluginParameterBoxViewModel box)
-    {
-        int index = PluginBoxes.IndexOf(box);
-        if (index > 0)
-        {
-            PluginBoxes.Move(index, index - 1);
-            UpdatePluginBoxMovability();
-        }
-    }
-
-    private void MoveDownPluginBox(PluginParameterBoxViewModel box)
-    {
-        int index = PluginBoxes.IndexOf(box);
-        if (index < PluginBoxes.Count - 1)
-        {
-            PluginBoxes.Move(index, index + 1);
-            UpdatePluginBoxMovability();
         }
     }
 
     private void DeletePluginBox(PluginParameterBoxViewModel box)
     {
         PluginBoxes.Remove(box);
-        UpdatePluginBoxMovability();
     }
 
     private void ResetPluginBox()
@@ -273,16 +247,6 @@ public class ListConverterViewModel : BindableBase, INotifyDataErrorInfo
     {
         Items.Clear();
         _errors.ClearErrors();
-    }
-
-    private void UpdatePluginBoxMovability()
-    {
-        for (int i = 0; i < PluginBoxes.Count; i++)
-        {
-            var box = PluginBoxes[i];
-            box.CanMoveUp = i > 0;
-            box.CanMoveDown = i < PluginBoxes.Count - 1;
-        }
     }
 
     private void OnUserSettingsChanged(string propertyName)

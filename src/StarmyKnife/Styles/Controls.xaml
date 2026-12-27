@@ -108,6 +108,13 @@
         <Setter Property="MinHeight" Value="36" />
     </Style>
 
+    <Style x:Key="DragHandleStyle" TargetType="Thumb">
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="FocusVisualStyle" Value="{DynamicResource {x:Static SystemParameters.FocusVisualStyleKey}}" />
+    </Style>
+
     <!-- Inputs -->
     <Style TargetType="TextBox" BasedOn="{StaticResource MahApps.Styles.TextBox}">
         <Setter Property="MinHeight" Value="30" />

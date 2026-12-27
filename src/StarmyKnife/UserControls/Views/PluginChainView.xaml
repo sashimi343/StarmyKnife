@@ -16,51 +16,58 @@
                     Command="{Binding ResetPluginBoxCommand}" />
             <TextBlock Style="{StaticResource SectionHeaderStyle}" Text="{x:Static properties:Resources.PluginChain_Title}" />
         </DockPanel>
-        <DockPanel DockPanel.Dock="Top">
-            <Button DockPanel.Dock="Right"
-                    Style="{StaticResource IconButtonStyle}"
-                    Margin="4,0,0,0"
-                    AutomationProperties.Name="{x:Static properties:Resources.Common_Add}"
-                    ToolTip="{x:Static properties:Resources.Common_Add}"
-                    Command="{Binding AddPluginCommand}">
-                <materialDesign:PackIcon Kind="Plus" />
-            </Button>
-            <local:PluginListComboBox ItemsSource="{Binding AvailablePlugins}"
-                                      SelectedItem="{Binding SelectedPlugin}"
-                                      SubmitCommand="{Binding AddPluginCommand}"
-                                      TextSearch.TextPath="Name"
-                                      AutomationProperties.Name="{x:Static properties:Resources.PluginChain_SearchWatermark}"
-                                      ToolTip="{x:Static properties:Resources.PluginChain_SearchToolTip}"
-                                      mah:TextBoxHelper.Watermark="{x:Static properties:Resources.PluginChain_SearchWatermark}">
-                <local:PluginListComboBox.ItemTemplate>
-                    <DataTemplate>
-                        <StackPanel ToolTip="{Binding HelpText}" ToolTipService.IsEnabled="{Binding HasHelpText}">
-                            <TextBlock Text="{Binding Name}" />
-                            <TextBlock Text="{Binding HelpText}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" MaxWidth="360" HorizontalAlignment="Left">
-                                <TextBlock.Style>
-                                    <Style TargetType="TextBlock" BasedOn="{StaticResource HintTextStyle}">
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding HasHelpText}" Value="False">
-                                                <Setter Property="Visibility" Value="Collapsed" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </TextBlock.Style>
-                            </TextBlock>
-                        </StackPanel>
-                    </DataTemplate>
-                </local:PluginListComboBox.ItemTemplate>
-            </local:PluginListComboBox>
-        </DockPanel>
+        <local:PluginListComboBox DockPanel.Dock="Top"
+                                  ItemsSource="{Binding AvailablePlugins}"
+                                  SelectedItem="{Binding SelectedPlugin}"
+                                  SubmitCommand="{Binding AddPluginCommand}"
+                                  TextSearch.TextPath="Name"
+                                  AutomationProperties.Name="{x:Static properties:Resources.PluginChain_SearchWatermark}"
+                                  ToolTip="{x:Static properties:Resources.PluginChain_SearchToolTip}"
+                                  mah:TextBoxHelper.Watermark="{x:Static properties:Resources.PluginChain_SearchWatermark}">
+            <local:PluginListComboBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel ToolTip="{Binding HelpText}" ToolTipService.IsEnabled="{Binding HasHelpText}">
+                        <TextBlock Text="{Binding Name}" />
+                        <TextBlock Text="{Binding HelpText}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" MaxWidth="360" HorizontalAlignment="Left">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock" BasedOn="{StaticResource HintTextStyle}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding HasHelpText}" Value="False">
+                                            <Setter Property="Visibility" Value="Collapsed" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </StackPanel>
+                </DataTemplate>
+            </local:PluginListComboBox.ItemTemplate>
+        </local:PluginListComboBox>
         <Grid>
-            <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
-                <ItemsControl ItemsSource="{Binding PluginBoxes}" Focusable="False">
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate>
-                            <local:PluginParameterBoxView />
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
+            <ScrollViewer x:Name="BoxesScrollViewer" VerticalScrollBarVisibility="Auto" Focusable="False">
+                <Grid>
+                    <ItemsControl x:Name="Boxes"
+                                  ItemsSource="{Binding PluginBoxes}"
+                                  Focusable="False"
+                                  Thumb.DragStarted="Boxes_DragStarted"
+                                  Thumb.DragDelta="Boxes_DragDelta"
+                                  Thumb.DragCompleted="Boxes_DragCompleted"
+                                  PreviewKeyDown="Boxes_PreviewKeyDown">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <local:PluginParameterBoxView />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <!-- Shows where the dragged box will be dropped -->
+                    <Border x:Name="DropIndicator"
+                            Height="3"
+                            CornerRadius="1.5"
+                            VerticalAlignment="Top"
+                            Background="{DynamicResource MahApps.Brushes.AccentBase}"
+                            IsHitTestVisible="False"
+                            Visibility="Collapsed" />
+                </Grid>
             </ScrollViewer>
             <TextBlock Text="{x:Static properties:Resources.PluginChain_EmptyMessage}"
                        TextAlignment="Center"
