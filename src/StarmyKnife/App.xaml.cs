@@ -90,6 +90,7 @@ public partial class App : PrismApplication
         // App Services
         containerRegistry.Register<IApplicationInfoService, ApplicationInfoService>();
         containerRegistry.Register<ISystemService, SystemService>();
+        containerRegistry.Register<IMessageService, MessageService>();
         containerRegistry.Register<IPersistAndRestoreService, PersistAndRestoreService>();
         containerRegistry.Register<IThemeSelectorService, ThemeSelectorService>();
         containerRegistry.Register<IAppPropertiesWrapper, AppPropertiesWrapper>();
