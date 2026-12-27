@@ -8,6 +8,8 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 
+using StarmyKnife.Helpers;
+
 namespace StarmyKnife.UserControls.Views
 {
     /// <summary>
@@ -15,8 +17,6 @@ namespace StarmyKnife.UserControls.Views
     /// </summary>
     public partial class NumericTextBox : TextBox
     {
-        private const string RegexIntegerDigit = @"[0-9-]";
-        private const string RegexDecimalChar = @"[0-9-.]";
         private const string RegexUnnecessarySign = @"(^\.|\.$|^[-.]+$|[-.][-.]+)";
 
         public bool IsInteger { get; set; } = true;
@@ -28,17 +28,8 @@ namespace StarmyKnife.UserControls.Views
 
         private void TextBox_PreviewTextInput(object sender, TextCompositionEventArgs e)
         {
-            var inputStr = e.Text;
             var textBox = (TextBox)sender;
-
-            if (IsInteger)
-            {
-                e.Handled = IsInvalidInputForInteger(inputStr, textBox);
-            }
-            else
-            {
-                e.Handled = IsInvalidInputForDecimal(inputStr, textBox);
-            }
+            e.Handled = !NumericInputValidator.IsValid(e.Text, textBox.Text, textBox.SelectedText, textBox.CaretIndex, IsInteger);
         }
 
         private void TextBox_PreviewExecuted(object sender, ExecutedRoutedEventArgs e)
@@ -62,55 +53,6 @@ namespace StarmyKnife.UserControls.Views
             var textBox = (TextBox)sender;
             var currentStr = textBox.Text;
             textBox.Text = Regex.Replace(currentStr, RegexUnnecessarySign, "");
-        }
-
-        private bool IsInvalidInputForInteger(string inputStr, TextBox textBox)
-        {
-            var currentStr = textBox.Text;
-
-            if (!Regex.IsMatch(inputStr, RegexIntegerDigit))
-            {
-                return true;
-            }
-
-            if (textBox.CaretIndex != 0 && inputStr == "-")
-            {
-                return true;
-            }
-
-            if (textBox.SelectedText != currentStr && currentStr.Contains('-') && inputStr == "-")
-            {
-                return true;
-            }
-
-            return false;
-        }
-
-        private bool IsInvalidInputForDecimal(string inputStr, TextBox textBox)
-        {
-            var currentStr = textBox.Text;
-
-            if (!Regex.IsMatch(inputStr, RegexDecimalChar))
-            {
-                return true;
-            }
-
-            if (textBox.CaretIndex != 0 && inputStr == "-")
-            {
-                return true;
-            }
-
-            if (textBox.SelectedText != currentStr && currentStr.Contains('-') && inputStr == "-")
-            {
-                return true;
-            }
-
-            if (currentStr.Contains('.') && inputStr == ".")
-            {
-                return true;
-            }
-
-            return false;
         }
     }
 }
