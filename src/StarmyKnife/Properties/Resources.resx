@@ -154,7 +154,7 @@
     <value>About this application</value>
   </data>
   <data name="SettingsPageChooseThemeText" xml:space="preserve">
-    <value>Choose Theme</value>
+    <value>Theme</value>
   </data>
   <data name="SettingsPagePersonalizationTitle" xml:space="preserve">
     <value>Personalization</value>
@@ -169,7 +169,7 @@
     <value>Light</value>
   </data>
   <data name="SettingsPageRadioButtonWindowsDefaultTheme" xml:space="preserve">
-    <value>Default</value>
+    <value>Use system setting</value>
   </data>
   <data name="ShellPrettyValidatorPage" xml:space="preserve">
     <value>PrettyValidator</value>
@@ -205,10 +205,10 @@
     <value>Auto convert</value>
   </data>
   <data name="ChainConverter_ClearInputButton" xml:space="preserve">
-    <value>Clear input</value>
+    <value>Clear</value>
   </data>
   <data name="ChainConverter_ResetPluginBoxesButton" xml:space="preserve">
-    <value>Reset</value>
+    <value>Clear all</value>
   </data>
   <data name="ChainConverter_ConvertButton" xml:space="preserve">
     <value>Convert</value>
@@ -217,7 +217,7 @@
     <value>Generate</value>
   </data>
   <data name="Generator_NumberOfGeneration" xml:space="preserve">
-    <value>Number of generation</value>
+    <value>Count</value>
   </data>
   <data name="Common_MustBeGreaterThanOrEqualsTo" xml:space="preserve">
     <value>{0} must be greater than or equals to {1}</value>
@@ -226,7 +226,7 @@
     <value>An error has been occurred while generating string: {0}</value>
   </data>
   <data name="PrettyValidator_ExecButton" xml:space="preserve">
-    <value>Exec</value>
+    <value>Run</value>
   </data>
   <data name="PrettyValidator_ModeMinify" xml:space="preserve">
     <value>Minify</value>
@@ -253,7 +253,7 @@
     <value>ChainConverter</value>
   </data>
   <data name="SettingsPageChainConverterEnableAutoConvertByDefault" xml:space="preserve">
-    <value>Enable auto convert by default (take effect after restart)</value>
+    <value>Enable auto convert by default (takes effect after restart)</value>
   </data>
   <data name="ListConverter_Tab_Converter" xml:space="preserve">
     <value>Converter</value>
@@ -262,16 +262,16 @@
     <value>Input / Output</value>
   </data>
   <data name="ListConverter_SetFromClipboardButton" xml:space="preserve">
-    <value>Set from clipboard</value>
+    <value>Paste list</value>
   </data>
   <data name="ListConverter_CopyToClipboardButton" xml:space="preserve">
-    <value>Copy to clipboard</value>
+    <value>Copy output</value>
   </data>
   <data name="ListConverter_ConvertButton" xml:space="preserve">
-    <value>Convert</value>
+    <value>Convert all</value>
   </data>
   <data name="ListConverter_ClearInputButton" xml:space="preserve">
-    <value>Clear input</value>
+    <value>Clear</value>
   </data>
   <data name="ListConverter_ColumnInput" xml:space="preserve">
     <value>Input</value>
@@ -304,27 +304,123 @@
     <value>Use PrettyValidator as Converter</value>
   </data>
   <data name="SettingsPageDisplayFontFamily" xml:space="preserve">
-    <value>Font</value>
+    <value>Font of input and output text</value>
   </data>
   <data name="Counter_ByteCountLabel" xml:space="preserve">
-    <value>Bytes:</value>
+    <value>Bytes</value>
   </data>
   <data name="Counter_CharCountLabel" xml:space="preserve">
-    <value>Chars:</value>
+    <value>Characters</value>
   </data>
   <data name="Counter_TextElementCount" xml:space="preserve">
-    <value>Text elements:</value>
+    <value>Text elements</value>
   </data>
   <data name="Counter_WordCountLabel" xml:space="preserve">
-    <value>Words:</value>
+    <value>Words</value>
   </data>
   <data name="Counter_LineCountLabel" xml:space="preserve">
-    <value>Lines:</value>
+    <value>Lines</value>
   </data>
   <data name="Counter_EncodingForByteCountLabel" xml:space="preserve">
-    <value>Encoding for byte count:</value>
+    <value>Encoding for byte count</value>
   </data>
   <data name="Counter_InvalidEncodingErrorMessage" xml:space="preserve">
     <value>The selected encoding cannot encode the input text. Please select a different encoding.</value>
+  </data>
+  <data name="Common_Input" xml:space="preserve">
+    <value>Input</value>
+  </data>
+  <data name="Common_Output" xml:space="preserve">
+    <value>Output</value>
+  </data>
+  <data name="Common_InputWatermark" xml:space="preserve">
+    <value>Type or paste text here</value>
+  </data>
+  <data name="Common_Copy" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="Common_RunShortcutToolTip" xml:space="preserve">
+    <value>Ctrl+Enter</value>
+  </data>
+  <data name="Common_Parameters" xml:space="preserve">
+    <value>Parameters</value>
+  </data>
+  <data name="PluginChain_Title" xml:space="preserve">
+    <value>Converters</value>
+  </data>
+  <data name="PluginChain_SearchWatermark" xml:space="preserve">
+    <value>Search converters to add...</value>
+  </data>
+  <data name="PluginChain_SearchToolTip" xml:space="preserve">
+    <value>Click a converter to add it, or type and press Enter to add the first match</value>
+  </data>
+  <data name="PluginChain_EmptyMessage" xml:space="preserve">
+    <value>Add converters above. They are applied from top to bottom.</value>
+  </data>
+  <data name="PluginBox_Enabled" xml:space="preserve">
+    <value>Enable or disable this converter</value>
+  </data>
+  <data name="PluginBox_MoveUp" xml:space="preserve">
+    <value>Move up</value>
+  </data>
+  <data name="PluginBox_MoveDown" xml:space="preserve">
+    <value>Move down</value>
+  </data>
+  <data name="PluginBox_Delete" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="ChainConverterPageDescription" xml:space="preserve">
+    <value>Apply a chain of converters to a text</value>
+  </data>
+  <data name="GeneratorPageDescription" xml:space="preserve">
+    <value>Generate strings such as GUIDs, random numbers and random texts</value>
+  </data>
+  <data name="PrettyValidatorPageDescription" xml:space="preserve">
+    <value>Validate, prettify or minify structured text such as JSON and XML</value>
+  </data>
+  <data name="XPathFinderPageDescription" xml:space="preserve">
+    <value>Extract parts of XML or JSON with XPath or JSONPath</value>
+  </data>
+  <data name="ListConverterPageDescription" xml:space="preserve">
+    <value>Apply a chain of converters to each line of a list</value>
+  </data>
+  <data name="CounterPageDescription" xml:space="preserve">
+    <value>Count characters, words, lines and bytes of a text</value>
+  </data>
+  <data name="Generator_TypeLabel" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="PrettyValidator_FormatLabel" xml:space="preserve">
+    <value>Format</value>
+  </data>
+  <data name="PrettyValidator_ModeLabel" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="XPathFinder_ExpressionWatermark" xml:space="preserve">
+    <value>Enter an expression to search for</value>
+  </data>
+  <data name="ListConverter_Items" xml:space="preserve">
+    <value>Items</value>
+  </data>
+  <data name="ListConverter_EmptyMessage" xml:space="preserve">
+    <value>Paste a list from the clipboard, or type items in the table</value>
+  </data>
+  <data name="Counter_StatisticsTitle" xml:space="preserve">
+    <value>Statistics</value>
+  </data>
+  <data name="Counter_CharCountToolTip" xml:space="preserve">
+    <value>Number of UTF-16 code units (the Length of a .NET string)</value>
+  </data>
+  <data name="Counter_TextElementCountToolTip" xml:space="preserve">
+    <value>Number of user-perceived characters. Surrogate pairs and combining characters are counted as one</value>
+  </data>
+  <data name="SettingsPageFontSize" xml:space="preserve">
+    <value>Font size</value>
+  </data>
+  <data name="SettingsPageFontPreview" xml:space="preserve">
+    <value>Preview: 0123456789 ABC abc 0O 1lI {}[]() あいう 漢字</value>
+  </data>
+  <data name="SettingsPageDescription" xml:space="preserve">
+    <value>Changes are saved automatically</value>
   </data>
 </root>

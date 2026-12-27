@@ -1,6 +1,12 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
+    <SolidColorBrush x:Key="PanelBackground" Color="#FF2D2D30" />
+    <SolidColorBrush x:Key="PanelBorder" Color="#FF48484C" />
+    <SolidColorBrush x:Key="SecondaryText" Color="#FFB4B4B8" />
+    <SolidColorBrush x:Key="CheckMark" Color="#FF4CC2FF" />
+    <SolidColorBrush x:Key="ErrorText" Color="#FFFF9A91" />
+    <SolidColorBrush x:Key="ErrorBackground" Color="#FF442726" />
     <SolidColorBrush x:Key="PluginParameterBoxDisabledBackground" Color="#FF3D3D40" />
     <sys:Double x:Key="PluginParameterBoxDisabledOpacity" xmlns:sys="clr-namespace:System;assembly=mscorlib">0.8</sys:Double>
     

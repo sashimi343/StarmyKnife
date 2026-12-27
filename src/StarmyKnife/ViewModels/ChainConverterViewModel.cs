@@ -85,6 +85,14 @@ public class ChainConverterViewModel : BindableBase, INotifyDataErrorInfo
         get { return _errors.HasErrors; }
     }
 
+    /// <summary>
+    /// The errors of the last conversion, or null if there are none.
+    /// </summary>
+    public string ErrorMessage
+    {
+        get { return HasErrors ? string.Join(Environment.NewLine, _errors.GetErrors(nameof(Input))) : null; }
+    }
+
     public event EventHandler<DataErrorsChangedEventArgs> ErrorsChanged;
 
     public ChainConverterViewModel(UserSettings userSettings, IPluginLoaderService pluginLoader, IEventAggregator eventAggregator)
@@ -102,11 +110,12 @@ public class ChainConverterViewModel : BindableBase, INotifyDataErrorInfo
         MoveUpPluginBoxCommand = new DelegateCommand<PluginParameterBoxViewModel>(MoveUpPluginBox);
         MoveDownPluginBoxCommand = new DelegateCommand<PluginParameterBoxViewModel>(MoveDownPluginBox);
         DeletePluginBoxCommand = new DelegateCommand<PluginParameterBoxViewModel>(DeletePluginBox);
-        AddPluginCommand = new DelegateCommand(AddPluginBox);
+        AddPluginCommand = new DelegateCommand(AddPluginBox, () => SelectedPlugin != null).ObservesProperty(() => SelectedPlugin);
         ConvertCommand = new DelegateCommand(Convert);
         CheckAutoConvertCommand = new DelegateCommand(CheckAutoConvert);
         ClearInputCommand = new DelegateCommand(ClearInput);
-        ResetPluginBoxCommand = new DelegateCommand(ResetPluginBox);
+        ResetPluginBoxCommand = new DelegateCommand(ResetPluginBox, () => PluginBoxes.Count > 0);
+        PluginBoxes.CollectionChanged += (_, _) => ResetPluginBoxCommand.RaiseCanExecuteChanged();
 
         AutoConvertEnabled = _userSettings.EnableAutoConvertByDefault;
     }
@@ -119,6 +128,7 @@ public class ChainConverterViewModel : BindableBase, INotifyDataErrorInfo
     private void OnErrorsChanged(string propertyName)
     {
         ErrorsChanged?.Invoke(this, new DataErrorsChangedEventArgs(propertyName));
+        RaisePropertyChanged(nameof(ErrorMessage));
     }
 
     private void AddPluginBox()
@@ -196,7 +206,7 @@ public class ChainConverterViewModel : BindableBase, INotifyDataErrorInfo
 
                 if (!conversionResult.Success)
                 {
-                    _errors.SetErrorsIfChanged(nameof(Input), conversionResult.Errors);
+                    _errors.SetErrorsIfChanged(nameof(Input), conversionResult.Errors.Select(e => $"{box.Name}: {e}"));
                     Output = "";
                     return;
                 }

@@ -1,5 +1,6 @@
 ﻿<TextBox x:Class="StarmyKnife.UserControls.Views.NumericTextBox"
          xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+         Style="{DynamicResource {x:Type TextBox}}"
          InputMethod.IsInputMethodEnabled="False"
          PreviewTextInput="TextBox_PreviewTextInput"
          CommandManager.PreviewExecuted="TextBox_PreviewExecuted"

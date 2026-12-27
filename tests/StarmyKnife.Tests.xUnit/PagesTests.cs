@@ -66,4 +66,34 @@ public class PagesTests
         var vm = _container.Resolve<SettingsViewModel>();
         Assert.NotNull(vm);
     }
+
+    [Fact]
+    public void ChainConverter_ErrorMessage_NamesFailedConverterAndIsClearedOnSuccess()
+    {
+        var vm = _container.Resolve<ChainConverterViewModel>();
+        vm.SelectedPlugin = vm.AvailablePlugins.Single(p => p.Name == "From Base64");
+        vm.AddPluginCommand.Execute();
+
+        vm.Input = "!";
+        vm.ConvertCommand.Execute();
+        Assert.StartsWith("From Base64: ", vm.ErrorMessage);
+
+        vm.Input = "YQ==";
+        vm.ConvertCommand.Execute();
+        Assert.Null(vm.ErrorMessage);
+        Assert.Equal("a", vm.Output);
+    }
+
+    [Fact]
+    public void Generator_InvalidCount_IsKeptAndDisablesGenerate()
+    {
+        var vm = _container.Resolve<GeneratorViewModel>();
+
+        vm.NumberOfGeneration = 0;
+        Assert.Equal(0, vm.NumberOfGeneration);
+        Assert.False(vm.GenerateCommand.CanExecute());
+
+        vm.NumberOfGeneration = 2;
+        Assert.True(vm.GenerateCommand.CanExecute());
+    }
 }

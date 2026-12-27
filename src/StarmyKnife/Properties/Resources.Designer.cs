@@ -79,7 +79,7 @@ namespace StarmyKnife.Properties {
         }
         
         /// <summary>
-        ///   Clear input に類似しているローカライズされた文字列を検索します。
+        ///   Clear に類似しているローカライズされた文字列を検索します。
         /// </summary>
         public static string ChainConverter_ClearInputButton {
             get {
@@ -97,7 +97,7 @@ namespace StarmyKnife.Properties {
         }
         
         /// <summary>
-        ///   Reset に類似しているローカライズされた文字列を検索します。
+        ///   Clear all に類似しているローカライズされた文字列を検索します。
         /// </summary>
         public static string ChainConverter_ResetPluginBoxesButton {
             get {
@@ -187,7 +187,7 @@ namespace StarmyKnife.Properties {
         }
         
         /// <summary>
-        ///   Bytes: に類似しているローカライズされた文字列を検索します。
+        ///   Bytes に類似しているローカライズされた文字列を検索します。
         /// </summary>
         public static string Counter_ByteCountLabel {
             get {
@@ -196,7 +196,7 @@ namespace StarmyKnife.Properties {
         }
         
         /// <summary>
-        ///   Chars: に類似しているローカライズされた文字列を検索します。
+        ///   Characters に類似しているローカライズされた文字列を検索します。
         /// </summary>
         public static string Counter_CharCountLabel {
             get {
@@ -205,7 +205,7 @@ namespace StarmyKnife.Properties {
         }
         
         /// <summary>
-        ///   Encoding for byte count: に類似しているローカライズされた文字列を検索します。
+        ///   Encoding for byte count に類似しているローカライズされた文字列を検索します。
         /// </summary>
         public static string Counter_EncodingForByteCountLabel {
             get {
@@ -223,7 +223,7 @@ namespace StarmyKnife.Properties {
         }
         
         /// <summary>
-        ///   Lines: に類似しているローカライズされた文字列を検索します。
+        ///   Lines に類似しているローカライズされた文字列を検索します。
         /// </summary>
         public static string Counter_LineCountLabel {
             get {
@@ -232,7 +232,7 @@ namespace StarmyKnife.Properties {
         }
         
         /// <summary>
-        ///   Text elements: に類似しているローカライズされた文字列を検索します。
+        ///   Text elements に類似しているローカライズされた文字列を検索します。
         /// </summary>
         public static string Counter_TextElementCount {
             get {
@@ -241,7 +241,7 @@ namespace StarmyKnife.Properties {
         }
         
         /// <summary>
-        ///   Words: に類似しているローカライズされた文字列を検索します。
+        ///   Words に類似しているローカライズされた文字列を検索します。
         /// </summary>
         public static string Counter_WordCountLabel {
             get {
@@ -286,7 +286,7 @@ namespace StarmyKnife.Properties {
         }
         
         /// <summary>
-        ///   Number of generation に類似しているローカライズされた文字列を検索します。
+        ///   Count に類似しているローカライズされた文字列を検索します。
         /// </summary>
         public static string Generator_NumberOfGeneration {
             get {
@@ -304,7 +304,7 @@ namespace StarmyKnife.Properties {
         }
         
         /// <summary>
-        ///   Clear input に類似しているローカライズされた文字列を検索します。
+        ///   Clear に類似しているローカライズされた文字列を検索します。
         /// </summary>
         public static string ListConverter_ClearInputButton {
             get {
@@ -331,7 +331,7 @@ namespace StarmyKnife.Properties {
         }
         
         /// <summary>
-        ///   Convert に類似しているローカライズされた文字列を検索します。
+        ///   Convert all に類似しているローカライズされた文字列を検索します。
         /// </summary>
         public static string ListConverter_ConvertButton {
             get {
@@ -340,7 +340,7 @@ namespace StarmyKnife.Properties {
         }
         
         /// <summary>
-        ///   Copy to clipboard に類似しているローカライズされた文字列を検索します。
+        ///   Copy output に類似しているローカライズされた文字列を検索します。
         /// </summary>
         public static string ListConverter_CopyToClipboardButton {
             get {
@@ -349,7 +349,7 @@ namespace StarmyKnife.Properties {
         }
         
         /// <summary>
-        ///   Set from clipboard に類似しているローカライズされた文字列を検索します。
+        ///   Paste list に類似しているローカライズされた文字列を検索します。
         /// </summary>
         public static string ListConverter_SetFromClipboardButton {
             get {
@@ -385,7 +385,7 @@ namespace StarmyKnife.Properties {
         }
         
         /// <summary>
-        ///   Exec に類似しているローカライズされた文字列を検索します。
+        ///   Run に類似しているローカライズされた文字列を検索します。
         /// </summary>
         public static string PrettyValidator_ExecButton {
             get {
@@ -457,7 +457,7 @@ namespace StarmyKnife.Properties {
         }
         
         /// <summary>
-        ///   Enable auto convert by default (take effect after restart) に類似しているローカライズされた文字列を検索します。
+        ///   Enable auto convert by default (takes effect after restart) に類似しているローカライズされた文字列を検索します。
         /// </summary>
         public static string SettingsPageChainConverterEnableAutoConvertByDefault {
             get {
@@ -475,7 +475,7 @@ namespace StarmyKnife.Properties {
         }
         
         /// <summary>
-        ///   Choose Theme に類似しているローカライズされた文字列を検索します。
+        ///   Theme に類似しているローカライズされた文字列を検索します。
         /// </summary>
         public static string SettingsPageChooseThemeText {
             get {
@@ -484,7 +484,7 @@ namespace StarmyKnife.Properties {
         }
         
         /// <summary>
-        ///   Font に類似しているローカライズされた文字列を検索します。
+        ///   Font of input and output text に類似しているローカライズされた文字列を検索します。
         /// </summary>
         public static string SettingsPageDisplayFontFamily {
             get {
@@ -547,7 +547,7 @@ namespace StarmyKnife.Properties {
         }
         
         /// <summary>
-        ///   Default に類似しているローカライズされた文字列を検索します。
+        ///   Use system setting に類似しているローカライズされた文字列を検索します。
         /// </summary>
         public static string SettingsPageRadioButtonWindowsDefaultTheme {
             get {
@@ -687,6 +687,294 @@ namespace StarmyKnife.Properties {
         public static string XPathFinderPageTitle {
             get {
                 return ResourceManager.GetString("XPathFinderPageTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Input に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Common_Input {
+            get {
+                return ResourceManager.GetString("Common_Input", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Output に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Common_Output {
+            get {
+                return ResourceManager.GetString("Common_Output", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Type or paste text here に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Common_InputWatermark {
+            get {
+                return ResourceManager.GetString("Common_InputWatermark", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Copy に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Common_Copy {
+            get {
+                return ResourceManager.GetString("Common_Copy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ctrl+Enter に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Common_RunShortcutToolTip {
+            get {
+                return ResourceManager.GetString("Common_RunShortcutToolTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Parameters に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Common_Parameters {
+            get {
+                return ResourceManager.GetString("Common_Parameters", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Converters に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string PluginChain_Title {
+            get {
+                return ResourceManager.GetString("PluginChain_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Search converters to add... に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string PluginChain_SearchWatermark {
+            get {
+                return ResourceManager.GetString("PluginChain_SearchWatermark", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Click a converter to add it, or type and press Enter to add the first match に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string PluginChain_SearchToolTip {
+            get {
+                return ResourceManager.GetString("PluginChain_SearchToolTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Add converters above. They are applied from top to bottom. に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string PluginChain_EmptyMessage {
+            get {
+                return ResourceManager.GetString("PluginChain_EmptyMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Enable or disable this converter に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string PluginBox_Enabled {
+            get {
+                return ResourceManager.GetString("PluginBox_Enabled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Move up に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string PluginBox_MoveUp {
+            get {
+                return ResourceManager.GetString("PluginBox_MoveUp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Move down に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string PluginBox_MoveDown {
+            get {
+                return ResourceManager.GetString("PluginBox_MoveDown", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Remove に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string PluginBox_Delete {
+            get {
+                return ResourceManager.GetString("PluginBox_Delete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Apply a chain of converters to a text に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string ChainConverterPageDescription {
+            get {
+                return ResourceManager.GetString("ChainConverterPageDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Generate strings such as GUIDs, random numbers and random texts に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string GeneratorPageDescription {
+            get {
+                return ResourceManager.GetString("GeneratorPageDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Validate, prettify or minify structured text such as JSON and XML に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string PrettyValidatorPageDescription {
+            get {
+                return ResourceManager.GetString("PrettyValidatorPageDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Extract parts of XML or JSON with XPath or JSONPath に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string XPathFinderPageDescription {
+            get {
+                return ResourceManager.GetString("XPathFinderPageDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Apply a chain of converters to each line of a list に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string ListConverterPageDescription {
+            get {
+                return ResourceManager.GetString("ListConverterPageDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Count characters, words, lines and bytes of a text に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string CounterPageDescription {
+            get {
+                return ResourceManager.GetString("CounterPageDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Type に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Generator_TypeLabel {
+            get {
+                return ResourceManager.GetString("Generator_TypeLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Format に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string PrettyValidator_FormatLabel {
+            get {
+                return ResourceManager.GetString("PrettyValidator_FormatLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Action に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string PrettyValidator_ModeLabel {
+            get {
+                return ResourceManager.GetString("PrettyValidator_ModeLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Enter an expression to search for に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string XPathFinder_ExpressionWatermark {
+            get {
+                return ResourceManager.GetString("XPathFinder_ExpressionWatermark", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Items に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string ListConverter_Items {
+            get {
+                return ResourceManager.GetString("ListConverter_Items", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Paste a list from the clipboard, or type items in the table に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string ListConverter_EmptyMessage {
+            get {
+                return ResourceManager.GetString("ListConverter_EmptyMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Statistics に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Counter_StatisticsTitle {
+            get {
+                return ResourceManager.GetString("Counter_StatisticsTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Number of UTF-16 code units (the Length of a .NET string) に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Counter_CharCountToolTip {
+            get {
+                return ResourceManager.GetString("Counter_CharCountToolTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Number of user-perceived characters. Surrogate pairs and combining characters are counted as one に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Counter_TextElementCountToolTip {
+            get {
+                return ResourceManager.GetString("Counter_TextElementCountToolTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Font size に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string SettingsPageFontSize {
+            get {
+                return ResourceManager.GetString("SettingsPageFontSize", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Preview: 0123456789 ABC abc 0O 1lI {}[]() あいう 漢字 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string SettingsPageFontPreview {
+            get {
+                return ResourceManager.GetString("SettingsPageFontPreview", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Changes are saved automatically に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string SettingsPageDescription {
+            get {
+                return ResourceManager.GetString("SettingsPageDescription", resourceCulture);
             }
         }
     }

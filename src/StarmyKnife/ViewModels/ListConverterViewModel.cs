@@ -52,10 +52,11 @@ public class ListConverterViewModel : BindableBase, INotifyDataErrorInfo
         MoveUpPluginBoxCommand = new DelegateCommand<PluginParameterBoxViewModel>(MoveUpPluginBox);
         MoveDownPluginBoxCommand = new DelegateCommand<PluginParameterBoxViewModel>(MoveDownPluginBox);
         DeletePluginBoxCommand = new DelegateCommand<PluginParameterBoxViewModel>(DeletePluginBox);
-        AddPluginCommand = new DelegateCommand(AddPluginBox);
-        ResetPluginBoxCommand = new DelegateCommand(ResetPluginBox);
+        AddPluginCommand = new DelegateCommand(AddPluginBox, () => SelectedPlugin != null).ObservesProperty(() => SelectedPlugin);
+        ResetPluginBoxCommand = new DelegateCommand(ResetPluginBox, () => PluginBoxes.Count > 0);
+        PluginBoxes.CollectionChanged += (_, _) => ResetPluginBoxCommand.RaiseCanExecuteChanged();
         SetInputFromClipboardCommand = new DelegateCommand(SetInputFromClipboard);
-        CopyOutputToClipboardCommand = new DelegateCommand(CopyOutputToClipboard);
+        GetOutputText = BuildOutputText;
         ConvertAllCommand = new DelegateCommand(ConvertAll);
         ClearInputCommand = new DelegateCommand(ClearItems);
     }
@@ -93,7 +94,7 @@ public class ListConverterViewModel : BindableBase, INotifyDataErrorInfo
     public DelegateCommand AddPluginCommand { get; }
     public DelegateCommand ResetPluginBoxCommand { get; }
     public DelegateCommand SetInputFromClipboardCommand { get; }
-    public DelegateCommand CopyOutputToClipboardCommand { get; }
+    public Func<string> GetOutputText { get; }
     public DelegateCommand ConvertAllCommand { get; }
     public DelegateCommand ClearInputCommand { get; }
 
@@ -184,7 +185,7 @@ public class ListConverterViewModel : BindableBase, INotifyDataErrorInfo
         }
     }
 
-    private void CopyOutputToClipboard()
+    private string BuildOutputText()
     {
         var sb = new StringBuilder();
         foreach (var item in Items)
@@ -192,7 +193,7 @@ public class ListConverterViewModel : BindableBase, INotifyDataErrorInfo
             sb.AppendLine(item.Output);
         }
 
-        ClipboardHelper.TrySetText(sb.ToString());
+        return sb.ToString();
     }
 
     private void ConvertAll()

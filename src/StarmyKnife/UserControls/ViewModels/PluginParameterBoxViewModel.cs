@@ -37,7 +37,7 @@ namespace StarmyKnife.UserControls.ViewModels
         public IPlugin Plugin => _pluginHost.Plugin;
         public PluginParameterCollection Parameters => _parameters;
 
-        public string Name => $"[{_pluginHost.Name}]";
+        public string Name => _pluginHost.Name;
 
         public bool IsDeletable { get; set; } = false;
 
@@ -95,7 +95,8 @@ namespace StarmyKnife.UserControls.ViewModels
         {
             get
             {
-                return _parameterViewModels.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+                // In a chain, a box without parameters is clear enough without the label
+                return _parameterViewModels.Count == 0 && !IsDeletable ? Visibility.Visible : Visibility.Collapsed;
             }
         }
 

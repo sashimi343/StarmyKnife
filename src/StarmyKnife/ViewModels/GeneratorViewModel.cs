@@ -52,11 +52,11 @@ public class GeneratorViewModel : SinglePluginPageViewModelBase<IGenerator>
             else
             {
                 Errors.ClearErrors(nameof(NumberOfGeneration));
-                SetProperty(ref _numberOfGeneration, value);
             }
 
+            // Keep an invalid value too, so that the text box shows what was typed next to the error
+            SetProperty(ref _numberOfGeneration, value);
             GenerateCommand.RaiseCanExecuteChanged();
-
         }
     }
 
