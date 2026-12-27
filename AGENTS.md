@@ -43,7 +43,7 @@ dotnet run scripts/Release.cs -- check   # リリースできる状態かの検�
 - `main` への直接の push はせず、ブランチを切って Pull Request でマージする（GitHub flow）
 - Pull Requestを作成する際は `.github/pull_request_template.md` のフォーマットに従うこと
 - Pull Requestのタイトルは、利用者から見た変更を英語の1文で書く（例: `Add a converter for quoted-printable encoding`、`Fix crash when the clipboard is locked`）。そのまま `CHANGELOG.md` の下書きになる
-- Pull Requestには、変更種別のラベルを次のうち**ちょうど1つ**付ける（`gh pr create --label <ラベル>`）。`pr-labels.yml` が検査し、ラベルが `CHANGELOG.md` の分類になる
+- Pull Requestには、変更種別のラベルを次のうち1つ付ける（`gh pr create --label <ラベル>`）。ラベルが `CHANGELOG.md` の分類になる。付与は任意で、付けなければ `Changed` に載る（利用者に見えない変更を載せないためには `internal` が必要）
 
   | ラベル | CHANGELOG の分類 | 判断基準 |
   |---|---|---|
@@ -76,6 +76,6 @@ dotnet run scripts/Release.cs -- check   # リリースできる状態かの検�
   - Repository permissions は Contents: Read and write、Pull requests: Read and write
   - Actions の Variables に `RELEASE_APP_CLIENT_ID`（App の Client ID）、Secrets に `RELEASE_APP_PRIVATE_KEY`（秘密鍵）を登録する
 - **Ruleset**
-  - `main`: Pull Request と、ステータスチェック `check-success`（`ci.yml`）・`pr-labels`（`pr-labels.yml`）を必須にする
+  - `main`: Pull Request と、ステータスチェック `check-success`（`ci.yml`）を必須にする
   - `v*` タグ: 作成・更新・削除を禁止し、Bypass list に Admin ロールと上記の App を入れる。`release.yml` が App のトークンで Release を作り、そのときにタグが作られるため
 - **Actions の Workflow permissions**: Read（各ワークフローで必要な権限だけを指定している）
