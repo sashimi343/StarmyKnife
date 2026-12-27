@@ -14,20 +14,12 @@
     <UserControl.Resources>
         <converters:EnumToBooleanConverter x:Key="EnumToBooleanConverter" EnumType="models:AppTheme" />
     </UserControl.Resources>
-    <ScrollViewer>
-        <Grid Margin="{StaticResource SmallTopBottomMargin}">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="48" />
-                <RowDefinition Height="*" />
-            </Grid.RowDefinitions>
-            <TextBlock
-                Style="{StaticResource PageTitleStyle}"
-                Text="{x:Static properties:Resources.SettingsPageTitle}" />
-            <StackPanel
-                x:Name="ContentArea"
-                Grid.Row="1"
-                Margin="{StaticResource MediumLeftRightMargin}">
-                
+    <HeaderedContentControl Style="{StaticResource PageStyle}"
+                            Header="{x:Static properties:Resources.SettingsPageTitle}"
+                            Tag="{x:Static properties:Resources.SettingsPageDescription}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+            <!-- Keep lines short enough to read on a wide window -->
+            <StackPanel x:Name="ContentArea" MaxWidth="640" HorizontalAlignment="Left" Margin="0,0,16,0">
                 <TextBlock
                     Margin="{StaticResource SmallTopMargin}"
                     Style="{StaticResource SubtitleTextStyle}"
@@ -42,10 +34,11 @@
                         </Grid.RowDefinitions>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="80" />
                         </Grid.ColumnDefinitions>
                         <ComboBox
                             Grid.Row="0" Grid.Column="0"
+                            AutomationProperties.Name="{x:Static properties:Resources.SettingsPageDisplayFontFamily}"
                             ItemsSource="{Binding AvailableFontFamilies}"
                             SelectedValue="{Binding IOFontFamily, Mode=TwoWay}"
                             SelectedValuePath="Value"
@@ -62,9 +55,18 @@
                         </ComboBox>
                         <ComboBox Grid.Row="0"
                                   Grid.Column="1"
+                                  Margin="8,0,0,0"
+                                  AutomationProperties.Name="{x:Static properties:Resources.SettingsPageFontSize}"
+                                  ToolTip="{x:Static properties:Resources.SettingsPageFontSize}"
                                   ItemsSource="{Binding AvailableFontSizes, Mode=OneWay}"
                                   SelectedItem="{Binding IOFontSize}" />
                     </Grid>
+                    <Border Style="{StaticResource PanelStyle}" Margin="0,8">
+                        <TextBlock Text="{x:Static properties:Resources.SettingsPageFontPreview}"
+                                   FontFamily="{Binding IOFontFamily}"
+                                   FontSize="{Binding IOFontSize}"
+                                   TextTrimming="CharacterEllipsis" />
+                    </Border>
                     <CheckBox
                         IsChecked="{Binding ClickOutputToCopy, Mode=TwoWay}"
                         Content="{x:Static properties:Resources.SettingsPageGeneralClickOutputToCopy}"
@@ -147,6 +149,6 @@
                     Style="{StaticResource BodyTextStyle}"
                     Text="{x:Static properties:Resources.SettingsPageAboutText}" />
             </StackPanel>
-        </Grid>
-    </ScrollViewer>
+        </ScrollViewer>
+    </HeaderedContentControl>
 </UserControl>

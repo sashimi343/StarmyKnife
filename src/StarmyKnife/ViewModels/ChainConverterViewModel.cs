@@ -11,6 +11,7 @@ using StarmyKnife.Models;
 using StarmyKnife.UserControls.ViewModels;
 using System.Collections;
 using System.Collections.ObjectModel;
+using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
@@ -71,8 +72,6 @@ public class ChainConverterViewModel : BindableBase, INotifyDataErrorInfo
         set { SetProperty(ref _selectedPlugin, value); }
     }
 
-    public DelegateCommand<PluginParameterBoxViewModel> MoveUpPluginBoxCommand { get; }
-    public DelegateCommand<PluginParameterBoxViewModel> MoveDownPluginBoxCommand { get; }
     public DelegateCommand<PluginParameterBoxViewModel> DeletePluginBoxCommand { get; }
     public DelegateCommand AddPluginCommand { get; }
     public DelegateCommand ConvertCommand { get; }
@@ -83,6 +82,14 @@ public class ChainConverterViewModel : BindableBase, INotifyDataErrorInfo
     public bool HasErrors
     {
         get { return _errors.HasErrors; }
+    }
+
+    /// <summary>
+    /// The errors of the last conversion, or null if there are none.
+    /// </summary>
+    public string ErrorMessage
+    {
+        get { return HasErrors ? string.Join(Environment.NewLine, _errors.GetErrors(nameof(Input))) : null; }
     }
 
     public event EventHandler<DataErrorsChangedEventArgs> ErrorsChanged;
@@ -99,14 +106,13 @@ public class ChainConverterViewModel : BindableBase, INotifyDataErrorInfo
         LoadAvailablePlugins();
         _pluginBoxes = new ObservableCollection<PluginParameterBoxViewModel>();
 
-        MoveUpPluginBoxCommand = new DelegateCommand<PluginParameterBoxViewModel>(MoveUpPluginBox);
-        MoveDownPluginBoxCommand = new DelegateCommand<PluginParameterBoxViewModel>(MoveDownPluginBox);
         DeletePluginBoxCommand = new DelegateCommand<PluginParameterBoxViewModel>(DeletePluginBox);
-        AddPluginCommand = new DelegateCommand(AddPluginBox);
+        AddPluginCommand = new DelegateCommand(AddPluginBox, () => SelectedPlugin != null).ObservesProperty(() => SelectedPlugin);
         ConvertCommand = new DelegateCommand(Convert);
         CheckAutoConvertCommand = new DelegateCommand(CheckAutoConvert);
         ClearInputCommand = new DelegateCommand(ClearInput);
-        ResetPluginBoxCommand = new DelegateCommand(ResetPluginBox);
+        ResetPluginBoxCommand = new DelegateCommand(ResetPluginBox, () => PluginBoxes.Count > 0);
+        PluginBoxes.CollectionChanged += OnPluginBoxesChanged;
 
         AutoConvertEnabled = _userSettings.EnableAutoConvertByDefault;
     }
@@ -119,6 +125,7 @@ public class ChainConverterViewModel : BindableBase, INotifyDataErrorInfo
     private void OnErrorsChanged(string propertyName)
     {
         ErrorsChanged?.Invoke(this, new DataErrorsChangedEventArgs(propertyName));
+        RaisePropertyChanged(nameof(ErrorMessage));
     }
 
     private void AddPluginBox()
@@ -133,32 +140,8 @@ public class ChainConverterViewModel : BindableBase, INotifyDataErrorInfo
             };
             newPluginBox.Changed += OnPluginBoxChanged;
             PluginBoxes.Add(newPluginBox);
-            UpdatePluginBoxMovability();
-            CheckAutoConvert();
 
             SelectedPlugin = null;
-        }
-    }
-
-    private void MoveUpPluginBox(PluginParameterBoxViewModel box)
-    {
-        int index = PluginBoxes.IndexOf(box);
-        if (index > 0)
-        {
-            PluginBoxes.Move(index, index - 1);
-            UpdatePluginBoxMovability();
-            CheckAutoConvert();
-        }
-    }
-
-    private void MoveDownPluginBox(PluginParameterBoxViewModel box)
-    {
-        int index = PluginBoxes.IndexOf(box);
-        if (index < PluginBoxes.Count - 1)
-        {
-            PluginBoxes.Move(index, index + 1);
-            UpdatePluginBoxMovability();
-            CheckAutoConvert();
         }
     }
 
@@ -166,8 +149,6 @@ public class ChainConverterViewModel : BindableBase, INotifyDataErrorInfo
     {
         box.Changed -= OnPluginBoxChanged;
         PluginBoxes.Remove(box);
-        UpdatePluginBoxMovability();
-        CheckAutoConvert();
     }
 
     private void Convert()
@@ -196,7 +177,7 @@ public class ChainConverterViewModel : BindableBase, INotifyDataErrorInfo
 
                 if (!conversionResult.Success)
                 {
-                    _errors.SetErrorsIfChanged(nameof(Input), conversionResult.Errors);
+                    _errors.SetErrorsIfChanged(nameof(Input), conversionResult.Errors.Select(e => $"{box.Name}: {e}"));
                     Output = "";
                     return;
                 }
@@ -213,6 +194,13 @@ public class ChainConverterViewModel : BindableBase, INotifyDataErrorInfo
             Output = "";
         }
 
+    }
+
+    // Also raised when the view moves a box
+    private void OnPluginBoxesChanged(object sender, NotifyCollectionChangedEventArgs e)
+    {
+        ResetPluginBoxCommand.RaiseCanExecuteChanged();
+        CheckAutoConvert();
     }
 
     private void OnPluginBoxChanged(object sender, EventArgs e) => CheckAutoConvert();
@@ -238,7 +226,6 @@ public class ChainConverterViewModel : BindableBase, INotifyDataErrorInfo
             box.Changed -= OnPluginBoxChanged;
         }
         PluginBoxes.Clear();
-        CheckAutoConvert();
     }
 
     private void OnUserSettingsChanged(string propertyName)
@@ -259,16 +246,6 @@ public class ChainConverterViewModel : BindableBase, INotifyDataErrorInfo
                 break;
             default:
                 break;
-        }
-    }
-
-    private void UpdatePluginBoxMovability()
-    {
-        for (int i = 0; i < PluginBoxes.Count; i++)
-        {
-            var box = PluginBoxes[i];
-            box.CanMoveUp = i > 0;
-            box.CanMoveDown = i < PluginBoxes.Count - 1;
         }
     }
 

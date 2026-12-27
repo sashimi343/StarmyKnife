@@ -117,7 +117,11 @@ public class XPathFinderViewModel : BindableBase
                 SearchResults.Add(result);
             }
             SaveSearchHistory();
+
+            // Reloading clears the text of the combo box if it was selected from the histories
+            var expression = SelectedXPath;
             ReloadSearchHistories();
+            SelectedXPath = expression;
         }
         catch (Exception ex)
         {

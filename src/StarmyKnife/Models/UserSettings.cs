@@ -38,6 +38,12 @@ namespace StarmyKnife.Models
             set { SetSettings<bool>(nameof(UsePrettyValidatorAsConverter), value); }
         }
 
+        public bool IsNavigationPaneOpen
+        {
+            get { return GetSettings<bool>(nameof(IsNavigationPaneOpen), true); }
+            set { SetSettings<bool>(nameof(IsNavigationPaneOpen), value); }
+        }
+
         public string XPathSearchHistoriesText
         {
             get { return GetSettings<string>(nameof(XPathSearchHistoriesText)); }
@@ -55,7 +61,7 @@ namespace StarmyKnife.Models
             get
             {
                 var fontFamilyName = GetSettings<string>(nameof(IOFontFamily));
-                var fontFamily = Fonts.SystemFontFamilies.FirstOrDefault(f => f.Source == fontFamilyName, new FontFamily("Segoe UI"));
+                var fontFamily = Fonts.SystemFontFamilies.FirstOrDefault(f => f.Source == fontFamilyName, new FontFamily("Consolas"));
                 return fontFamily;
             }
             set
@@ -66,7 +72,7 @@ namespace StarmyKnife.Models
 
         public int IOFontSize
         {
-            get { return GetSettings<int>(nameof(IOFontSize), 12); }
+            get { return GetSettings<int>(nameof(IOFontSize), 14); }
             set { SetSettings<int>(nameof(IOFontSize), value); }
         }
 

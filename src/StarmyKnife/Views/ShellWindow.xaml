@@ -11,7 +11,7 @@
     xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
     Style="{StaticResource CustomMetroWindow}"
     mc:Ignorable="d"
-    MinWidth="500"
+    MinWidth="560"
     MinHeight="350"
     Title="{x:Static properties:Resources.AppDisplayName}">
     <i:Interaction.Triggers>
@@ -91,7 +91,7 @@
             </templateSelectors:MenuItemTemplateSelector.ImageDataTemplate>
             <templateSelectors:MenuItemTemplateSelector.IconDataTemplate>
                 <DataTemplate DataType="{x:Type controls:HamburgerMenuIconItem}">
-                    <Grid Height="48">
+                    <Grid Height="44" ToolTip="{Binding Label}">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="48" />
                             <ColumnDefinition />
@@ -100,12 +100,12 @@
                                     Kind="{Binding Icon}"
                                     VerticalAlignment="Center"
                                     HorizontalAlignment="Center"
-                                    Width="32"
-                                    Height="32"/>
+                                    Width="22"
+                                    Height="22"/>
                         <TextBlock
                         Grid.Column="1"
                         VerticalAlignment="Center"
-                        FontSize="16"
+                        FontSize="14"
                         Text="{Binding Label}" />
                     </Grid>
                 </DataTemplate>
@@ -116,7 +116,8 @@
         <controls:HamburgerMenu
             x:Name="hamburgerMenu"
             HamburgerButtonName="{x:Static properties:Resources.ShellHamburgerButtonName}"
-            IsPaneOpen="False"
+            IsPaneOpen="{Binding IsNavigationPaneOpen, Mode=TwoWay}"
+            OpenPaneLength="184"
             DisplayMode="CompactInline"
             ItemsSource="{Binding MenuItems}"
             SelectedItem="{Binding SelectedMenuItem}"

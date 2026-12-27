@@ -4,101 +4,115 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:vm="clr-namespace:StarmyKnife.ViewModels"
     xmlns:uc="clr-namespace:StarmyKnife.UserControls.Views"
-    xmlns:ucvm="clr-namespace:StarmyKnife.UserControls.ViewModels"
+    xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
     xmlns:converters="clr-namespace:StarmyKnife.Converters"
     xmlns:models="clr-namespace:StarmyKnife.Models"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:properties="clr-namespace:StarmyKnife.Properties"
-    xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
     Style="{StaticResource BaseUserControlStyle}"
     mc:Ignorable="d"
     d:DataContext="{d:DesignInstance vm:XPathFinderViewModel}"
-    d:DesignHeight="450" d:DesignWidth="800">
+    d:DesignHeight="600" d:DesignWidth="900">
     <UserControl.Resources>
         <converters:EnumToBooleanConverter x:Key="EnumToBooleanConverter" EnumType="models:PathType" />
     </UserControl.Resources>
-    <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="48" />
-            <RowDefinition Height="*" />
-            <RowDefinition Height="Auto" />
-        </Grid.RowDefinitions>
-        <TextBlock
-            Style="{StaticResource PageTitleStyle}"
-            Margin="{StaticResource MediumLeftMargin}"
-            Text="{x:Static properties:Resources.XPathFinderPageTitle}" />
-        <Grid
-            Grid.Row="1"
-            Margin="{StaticResource MediumLeftRightMargin}" >
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="*" />
-            </Grid.RowDefinitions>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto" MinWidth="120" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-            <Label Grid.Row="0" Grid.Column="0" Content="Path type" />
-            <StackPanel Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" Orientation="Horizontal">
-                <RadioButton
-                    GroupName="PathType"
-                    Content="XPath"
-                    Margin="{StaticResource SmallRightMargin}"
-                    IsChecked="{Binding SelectedPathType, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=XPath}" />
-                <RadioButton
-                    GroupName="PathType"
-                    Content="JSONPath"
-                    Margin="{StaticResource SmallRightMargin}"
-                    IsChecked="{Binding SelectedPathType, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=JSONPath}" />
-            </StackPanel>
-            <Label Grid.Row="1" Grid.Column="0" Content="{Binding InputTypeName}" />
-            <TextBox Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2"
-                     Text="{Binding InputXml}"
-                     AcceptsReturn="True"
-                     AcceptsTab="True"
-                     TextWrapping="Wrap"
-                     VerticalScrollBarVisibility="Auto"
-                     FontFamily="{Binding IOFontFamily}"
-                     FontSize="{Binding IOFontSize}"
-                     Height="150"/>
-            <Label Grid.Row="2" Grid.Column="0" Content="{Binding SelectedPathType}" />
-            <ComboBox Grid.Row="2" Grid.Column="1"
-                      ItemsSource="{Binding XPaths}"
-                      Text="{Binding SelectedXPath, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                      IsEditable="True"
-                      IsTextSearchEnabled="False"/>
-            <Button Grid.Row="2" Grid.Column="2"
-                    Content="{x:Static properties:Resources.XPathFinder_SearchButton}"
-                    Command="{Binding SearchCommand}" />
-            <StackPanel Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3" Orientation="Horizontal">
-                <uc:ClipboardButton CopyText="{Binding SearchResults}" IsLinkStyle="True" />
-                <Label Content="{x:Static properties:Resources.XPathFinder_LabelSearchResults}" />
-            </StackPanel>
-            <ListBox Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="3"
-                     ItemsSource="{Binding SearchResults}"
-                     HorizontalAlignment="Stretch">
-                <ListBox.ItemContainerStyle>
-                    <Style TargetType="ListBoxItem">
-                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-                    </Style>
-                </ListBox.ItemContainerStyle>
-                <ListBox.ItemTemplate>
-                    <DataTemplate>
-                        <TextBox Text="{Binding Mode=OneWay}"
-                                 IsReadOnly="True"
-                                 TextWrapping="Wrap"
-                                 HorizontalAlignment="Stretch"
-                                 HorizontalContentAlignment="Stretch"
-                                 FontFamily="{Binding DataContext.IOFontFamily, RelativeSource={RelativeSource AncestorType=ListBox}}"
-                                 FontSize="{Binding DataContext.IOFontSize, RelativeSource={RelativeSource AncestorType=ListBox}}" />
-                    </DataTemplate>
-                </ListBox.ItemTemplate>
-            </ListBox>
-        </Grid>
-    </Grid>
+    <UserControl.InputBindings>
+        <KeyBinding Gesture="Ctrl+Enter" Command="{Binding SearchCommand}" />
+    </UserControl.InputBindings>
+    <HeaderedContentControl Style="{StaticResource PageStyle}"
+                            Header="{x:Static properties:Resources.XPathFinderPageTitle}"
+                            Tag="{x:Static properties:Resources.XPathFinderPageDescription}">
+        <DockPanel>
+            <Border DockPanel.Dock="Top" Style="{StaticResource PanelStyle}" Margin="0,0,0,12">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                        <RadioButton GroupName="PathType"
+                                 Content="XPath"
+                                 Margin="0,0,16,0"
+                                 IsChecked="{Binding SelectedPathType, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=XPath}" />
+                        <RadioButton GroupName="PathType"
+                                 Content="JSONPath"
+                                 Margin="0,0,16,0"
+                                 IsChecked="{Binding SelectedPathType, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=JSONPath}" />
+                    </StackPanel>
+                    <Button DockPanel.Dock="Right"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            Margin="8,0,0,0"
+                            IsDefault="True"
+                            Content="{x:Static properties:Resources.XPathFinder_SearchButton}"
+                            ToolTip="{x:Static properties:Resources.Common_RunShortcutToolTip}"
+                            Command="{Binding SearchCommand}" />
+                    <ComboBox ItemsSource="{Binding XPaths}"
+                              Text="{Binding SelectedXPath, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                              FontFamily="{Binding IOFontFamily}"
+                              FontSize="14"
+                              VerticalContentAlignment="Center"
+                              AutomationProperties.Name="{Binding SelectedPathType}"
+                              mah:TextBoxHelper.Watermark="{x:Static properties:Resources.XPathFinder_ExpressionWatermark}"
+                              IsEditable="True"
+                              IsTextSearchEnabled="False" />
+                </DockPanel>
+            </Border>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" MinHeight="80" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" MinHeight="80" />
+                </Grid.RowDefinitions>
+                <DockPanel Grid.Row="0">
+                    <TextBlock DockPanel.Dock="Top" Style="{StaticResource SectionHeaderStyle}" Margin="0,0,0,8" Text="{Binding InputTypeName}" />
+                    <TextBox Text="{Binding InputXml, UpdateSourceTrigger=PropertyChanged}"
+                             Style="{StaticResource IOTextBoxStyle}"
+                             AutomationProperties.Name="{Binding InputTypeName}"
+                             mah:TextBoxHelper.Watermark="{x:Static properties:Resources.Common_InputWatermark}" />
+                </DockPanel>
+                <GridSplitter Grid.Row="1" Style="{StaticResource RowSplitterStyle}" />
+                <DockPanel Grid.Row="2">
+                    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,4">
+                        <uc:ClipboardButton DockPanel.Dock="Right" CopyText="{Binding SearchResults}" />
+                        <TextBlock Style="{StaticResource SectionHeaderStyle}">
+                            <Run Text="{x:Static properties:Resources.XPathFinder_LabelSearchResults}" /><Run Text="{Binding SearchResults.Count, Mode=OneWay, StringFormat=' ({0:N0})'}" />
+                        </TextBlock>
+                    </DockPanel>
+                    <ListBox ItemsSource="{Binding SearchResults}"
+                             BorderThickness="1"
+                             BorderBrush="{DynamicResource PanelBorder}"
+                             Background="{DynamicResource PanelBackground}"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             ScrollViewer.CanContentScroll="False">
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem">
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                <Setter Property="Focusable" Value="False" />
+                                <Setter Property="BorderBrush" Value="{DynamicResource PanelBorder}" />
+                                <Setter Property="BorderThickness" Value="0,0,0,1" />
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="ListBoxItem">
+                                            <Border BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                                                <ContentPresenter />
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </ListBox.ItemContainerStyle>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBox Text="{Binding Mode=OneWay}"
+                                         IsReadOnly="True"
+                                         TextWrapping="Wrap"
+                                         BorderThickness="0"
+                                         Padding="8,4"
+                                         Background="Transparent"
+                                         FontFamily="{Binding DataContext.IOFontFamily, RelativeSource={RelativeSource AncestorType=ListBox}}"
+                                         FontSize="{Binding DataContext.IOFontSize, RelativeSource={RelativeSource AncestorType=ListBox}}" />
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+            </Grid>
+        </DockPanel>
+    </HeaderedContentControl>
 </UserControl>

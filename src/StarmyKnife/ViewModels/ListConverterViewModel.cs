@@ -49,13 +49,12 @@ public class ListConverterViewModel : BindableBase, INotifyDataErrorInfo
 
         _items = new ObservableCollection<ListConverterItem>();
 
-        MoveUpPluginBoxCommand = new DelegateCommand<PluginParameterBoxViewModel>(MoveUpPluginBox);
-        MoveDownPluginBoxCommand = new DelegateCommand<PluginParameterBoxViewModel>(MoveDownPluginBox);
         DeletePluginBoxCommand = new DelegateCommand<PluginParameterBoxViewModel>(DeletePluginBox);
-        AddPluginCommand = new DelegateCommand(AddPluginBox);
-        ResetPluginBoxCommand = new DelegateCommand(ResetPluginBox);
+        AddPluginCommand = new DelegateCommand(AddPluginBox, () => SelectedPlugin != null).ObservesProperty(() => SelectedPlugin);
+        ResetPluginBoxCommand = new DelegateCommand(ResetPluginBox, () => PluginBoxes.Count > 0);
+        PluginBoxes.CollectionChanged += (_, _) => ResetPluginBoxCommand.RaiseCanExecuteChanged();
         SetInputFromClipboardCommand = new DelegateCommand(SetInputFromClipboard);
-        CopyOutputToClipboardCommand = new DelegateCommand(CopyOutputToClipboard);
+        GetOutputText = BuildOutputText;
         ConvertAllCommand = new DelegateCommand(ConvertAll);
         ClearInputCommand = new DelegateCommand(ClearItems);
     }
@@ -87,13 +86,11 @@ public class ListConverterViewModel : BindableBase, INotifyDataErrorInfo
         }
     }
 
-    public DelegateCommand<PluginParameterBoxViewModel> MoveUpPluginBoxCommand { get; }
-    public DelegateCommand<PluginParameterBoxViewModel> MoveDownPluginBoxCommand { get; }
     public DelegateCommand<PluginParameterBoxViewModel> DeletePluginBoxCommand { get; }
     public DelegateCommand AddPluginCommand { get; }
     public DelegateCommand ResetPluginBoxCommand { get; }
     public DelegateCommand SetInputFromClipboardCommand { get; }
-    public DelegateCommand CopyOutputToClipboardCommand { get; }
+    public Func<string> GetOutputText { get; }
     public DelegateCommand ConvertAllCommand { get; }
     public DelegateCommand ClearInputCommand { get; }
 
@@ -125,36 +122,14 @@ public class ListConverterViewModel : BindableBase, INotifyDataErrorInfo
                 IsDisablable = true,
             };
             PluginBoxes.Add(newPluginBox);
-            UpdatePluginBoxMovability();
 
             SelectedPlugin = null;
-        }
-    }
-
-    private void MoveUpPluginBox(PluginParameterBoxViewModel box)
-    {
-        int index = PluginBoxes.IndexOf(box);
-        if (index > 0)
-        {
-            PluginBoxes.Move(index, index - 1);
-            UpdatePluginBoxMovability();
-        }
-    }
-
-    private void MoveDownPluginBox(PluginParameterBoxViewModel box)
-    {
-        int index = PluginBoxes.IndexOf(box);
-        if (index < PluginBoxes.Count - 1)
-        {
-            PluginBoxes.Move(index, index + 1);
-            UpdatePluginBoxMovability();
         }
     }
 
     private void DeletePluginBox(PluginParameterBoxViewModel box)
     {
         PluginBoxes.Remove(box);
-        UpdatePluginBoxMovability();
     }
 
     private void ResetPluginBox()
@@ -184,7 +159,7 @@ public class ListConverterViewModel : BindableBase, INotifyDataErrorInfo
         }
     }
 
-    private void CopyOutputToClipboard()
+    private string BuildOutputText()
     {
         var sb = new StringBuilder();
         foreach (var item in Items)
@@ -192,7 +167,7 @@ public class ListConverterViewModel : BindableBase, INotifyDataErrorInfo
             sb.AppendLine(item.Output);
         }
 
-        ClipboardHelper.TrySetText(sb.ToString());
+        return sb.ToString();
     }
 
     private void ConvertAll()
@@ -272,16 +247,6 @@ public class ListConverterViewModel : BindableBase, INotifyDataErrorInfo
     {
         Items.Clear();
         _errors.ClearErrors();
-    }
-
-    private void UpdatePluginBoxMovability()
-    {
-        for (int i = 0; i < PluginBoxes.Count; i++)
-        {
-            var box = PluginBoxes[i];
-            box.CanMoveUp = i > 0;
-            box.CanMoveDown = i < PluginBoxes.Count - 1;
-        }
     }
 
     private void OnUserSettingsChanged(string propertyName)

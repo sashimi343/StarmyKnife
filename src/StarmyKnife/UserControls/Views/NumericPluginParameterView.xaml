@@ -5,28 +5,14 @@
              xmlns:vm="clr-namespace:StarmyKnife.UserControls.ViewModels"
              xmlns:local="clr-namespace:StarmyKnife.UserControls.Views"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             Style="{StaticResource BaseUserControlStyle}"
              mc:Ignorable="d" d:DesignHeight="100" d:DesignWidth="200"
              d:DataContext="{d:DesignInstance vm:NumericPluginParameterViewModel}">
-    <Grid>
+    <Grid Margin="0,8,0,0">
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="Auto"/>
-            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto" SharedSizeGroup="ParameterLabel" />
+            <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
-        <Label Grid.Column="0" ToolTip="{Binding HelpText}" ToolTipService.IsEnabled="{Binding HasHelpText}">
-            <TextBlock Text="{Binding Name}" FontWeight="Bold">
-                <TextBlock.Style>
-                    <Style TargetType="TextBlock">
-                        <Setter Property="TextDecorations" Value="{x:Null}" />
-                        <Style.Triggers>
-                            <DataTrigger Binding="{Binding HasHelpText}" Value="True">
-                                <Setter Property="TextDecorations" Value="{x:Static TextDecorations.Underline}" />
-                            </DataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </TextBlock.Style>
-            </TextBlock>
-        </Label>
-        <local:NumericTextBox Grid.Column="1" IsInteger="True" Text="{Binding Value}" />
+        <ContentPresenter Grid.Column="0" Content="{Binding}" ContentTemplate="{StaticResource ParameterLabelTemplate}" VerticalAlignment="Center" />
+        <local:NumericTextBox Grid.Column="1" AutomationProperties.Name="{Binding Name}" IsInteger="True" Text="{Binding Value, UpdateSourceTrigger=PropertyChanged}" />
     </Grid>
 </UserControl>

@@ -78,9 +78,9 @@ namespace StarmyKnife.Behaviors
             textBox.Focus();
             textBox.SelectAll();
 
-            if (!string.IsNullOrEmpty(textBox.Text))
+            if (!string.IsNullOrEmpty(textBox.Text) && ClipboardHelper.TrySetText(textBox.Text))
             {
-                ClipboardHelper.TrySetText(textBox.Text);
+                CopiedNotification.Show(textBox, PlacementMode.Mouse);
             }
 
             e.Handled = true;

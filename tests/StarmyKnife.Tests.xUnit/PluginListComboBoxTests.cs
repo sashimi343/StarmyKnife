@@ -1,8 +1,9 @@
-using System.Runtime.ExceptionServices;
+﻿using System.Runtime.ExceptionServices;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
+using System.Windows.Input;
 using System.Windows.Threading;
 
 using StarmyKnife.Core.Models;
@@ -54,6 +55,71 @@ public class PluginListComboBoxTests
                 Wait(500);
                 Assert.Equal(next.Name, textBox.Text);
                 Assert.Same(next, comboBox.SelectedItem);
+            }
+            finally
+            {
+                window.Close();
+            }
+        });
+    }
+
+    [Theory]
+    [InlineData("url dec", "URL Decode")]
+    [InlineData("no such plugin", null)]
+    [InlineData("", null)]
+    public void Enter_SubmitsFirstMatchWithoutWaitingForFilter(string typedText, string expected)
+    {
+        RunWithComboBox((comboBox, submitted) =>
+        {
+            var textBox = (TextBox)comboBox.Template.FindName("PART_EditableTextBox", comboBox);
+            textBox.Text = typedText;
+
+            textBox.RaiseEvent(new KeyEventArgs(Keyboard.PrimaryDevice, PresentationSource.FromVisual(comboBox), 0, Key.Enter)
+            {
+                RoutedEvent = Keyboard.PreviewKeyDownEvent,
+            });
+
+            Assert.Equal(expected == null ? [] : [expected], submitted);
+        });
+    }
+
+    [Fact]
+    public void ClickingItem_Submits_ButSelectingDoesNot()
+    {
+        RunWithComboBox((comboBox, submitted) =>
+        {
+            comboBox.IsDropDownOpen = true;
+            Wait(100);
+            comboBox.SelectedIndex = 1;
+            Wait(50);
+            Assert.Empty(submitted);
+
+            var item = (ComboBoxItem)comboBox.ItemContainerGenerator.ContainerFromIndex(1);
+            item.RaiseEvent(new MouseButtonEventArgs(Mouse.PrimaryDevice, 0, MouseButton.Left)
+            {
+                RoutedEvent = Mouse.PreviewMouseUpEvent,
+            });
+            Wait(50);
+
+            Assert.Equal([((PluginHost)comboBox.Items[1]).Name], submitted);
+        });
+    }
+
+    private static void RunWithComboBox(Action<PluginListComboBox, List<string>> action)
+    {
+        RunOnStaThread(() =>
+        {
+            Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
+            var submitted = new List<string>();
+            var comboBox = new PluginListComboBox { ItemsSource = new PluginLoaderService().GetPlugins<IConverter>(out _).ToList() };
+            TextSearch.SetTextPath(comboBox, nameof(PluginHost.Name));
+            comboBox.SubmitCommand = new DelegateCommand(() => submitted.Add(((PluginHost)comboBox.SelectedItem).Name));
+            var window = new Window { Content = comboBox, ShowInTaskbar = false, ShowActivated = false };
+            window.Show();
+            try
+            {
+                Wait(50);
+                action(comboBox, submitted);
             }
             finally
             {

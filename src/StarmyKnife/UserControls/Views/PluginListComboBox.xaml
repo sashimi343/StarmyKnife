@@ -1,6 +1,8 @@
 ﻿<ComboBox x:Class="StarmyKnife.UserControls.Views.PluginListComboBox"
           xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
           xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+          Style="{DynamicResource {x:Type ComboBox}}"
+          MaxDropDownHeight="420"
           IsEditable="True"
           IsTextSearchEnabled="False">
 </ComboBox>

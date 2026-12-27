@@ -14,9 +14,6 @@ public class ThemeSelectorService : IThemeSelectorService
     private const string HcDarkTheme = "pack://application:,,,/Styles/Themes/HC.Dark.Blue.xaml";
     private const string HcLightTheme = "pack://application:,,,/Styles/Themes/HC.Light.Blue.xaml";
 
-    private const string SystemThemeRegistryKey = @"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize";
-    private const string SystemThemeRegistryName = "AppsUseLightTheme";
-
     private static readonly Uri CustomDarkThemeUri = new("/Styles/Themes/CustomTheme.Dark.xaml", UriKind.Relative);
     private static readonly Uri CustomLightThemeUri = new("/Styles/Themes/CustomTheme.Light.xaml", UriKind.Relative);
 
@@ -31,6 +28,9 @@ public class ThemeSelectorService : IThemeSelectorService
         // Please complete these themes following the docs on https://mahapps.com/docs/themes/thememanager#creating-custom-themes
         ThemeManager.Current.AddLibraryTheme(new LibraryTheme(new Uri(HcDarkTheme), MahAppsLibraryThemeProvider.DefaultInstance));
         ThemeManager.Current.AddLibraryTheme(new LibraryTheme(new Uri(HcLightTheme), MahAppsLibraryThemeProvider.DefaultInstance));
+
+        // Also raised when the theme of Windows is changed while the application follows it
+        ThemeManager.Current.ThemeChanged += (_, _) => ReplaceCustomThemeDictionary();
 
         var theme = GetCurrentTheme();
         SetTheme(theme);
@@ -50,7 +50,7 @@ public class ThemeSelectorService : IThemeSelectorService
             ThemeManager.Current.ChangeTheme(Application.Current, $"{theme}.Blue", SystemParameters.HighContrast);
         }
 
-        ReplaceCustomThemeDictionary(theme);
+        ReplaceCustomThemeDictionary();
 
         App.Current.Properties["Theme"] = theme.ToString();
     }
@@ -67,12 +67,9 @@ public class ThemeSelectorService : IThemeSelectorService
         return AppTheme.Default;
     }
 
-    private void ReplaceCustomThemeDictionary(AppTheme theme)
+    private void ReplaceCustomThemeDictionary()
     {
-        if (theme == AppTheme.Default)
-        {
-            theme = GetSystemTheme();
-        }
+        var isDark = ThemeManager.Current.DetectTheme(Application.Current)?.BaseColorScheme == ThemeManager.BaseColorDark;
 
         var appResources = Application.Current.Resources.MergedDictionaries;
 
@@ -85,26 +82,10 @@ public class ThemeSelectorService : IThemeSelectorService
             appResources.Remove(current);
         }
 
-        var newThemeUri = (theme == AppTheme.Dark)
+        var newThemeUri = isDark
             ? CustomDarkThemeUri
             : CustomLightThemeUri;
 
         appResources.Add(new ResourceDictionary { Source = newThemeUri });
-    }
-
-    private AppTheme GetSystemTheme()
-    {
-        try
-        {
-            using var key = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(SystemThemeRegistryKey);
-            if (key?.GetValue(SystemThemeRegistryName) is int registryValue)
-            {
-                return registryValue == 1 ? AppTheme.Light : AppTheme.Dark;
-            }
-        }
-        catch
-        {
-        }
-        return AppTheme.Light;
     }
 }

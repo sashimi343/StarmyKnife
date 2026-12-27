@@ -7,6 +7,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Controls.Primitives;
+using System.Windows.Input;
 
 namespace StarmyKnife.UserControls.Views
 {
@@ -25,6 +26,18 @@ namespace StarmyKnife.UserControls.Views
         // 正規化済みの現在の検索クエリ（Filter はこれを参照する）
         private string _currentQueryNormalized = string.Empty;
 
+        public static readonly DependencyProperty SubmitCommandProperty =
+            DependencyProperty.Register(nameof(SubmitCommand), typeof(ICommand), typeof(PluginListComboBox), new PropertyMetadata(null));
+
+        /// <summary>
+        /// Executed when the user decides on a plugin by clicking it or by pressing Enter.
+        /// </summary>
+        public ICommand SubmitCommand
+        {
+            get => (ICommand)GetValue(SubmitCommandProperty);
+            set => SetValue(SubmitCommandProperty, value);
+        }
+
         public PluginListComboBox()
         {
             InitializeComponent();
@@ -42,6 +55,59 @@ namespace StarmyKnife.UserControls.Views
             if (e.Property == TextProperty && SelectedItem is PluginHost selected && Text != selected.Name)
             {
                 SetCurrentValue(SelectedItemProperty, null);
+            }
+        }
+
+        protected override void OnPreviewKeyDown(KeyEventArgs e)
+        {
+            if (e.Key == Key.Enter && Keyboard.Modifiers == ModifierKeys.None && !string.IsNullOrWhiteSpace(Text))
+            {
+                e.Handled = true;
+                SubmitSelectedOrFirstMatch();
+                return;
+            }
+
+            base.OnPreviewKeyDown(e);
+        }
+
+        protected override void OnPreviewMouseLeftButtonUp(MouseButtonEventArgs e)
+        {
+            base.OnPreviewMouseLeftButtonUp(e);
+
+            if (e.OriginalSource is DependencyObject source && ContainerFromElement(source) is ComboBoxItem)
+            {
+                // The item is selected after this event
+                Dispatcher.BeginInvoke(Submit);
+            }
+        }
+
+        private void SubmitSelectedOrFirstMatch()
+        {
+            if (SelectedItem == null)
+            {
+                // The filter may not be up to date because it is debounced
+                _debounceCts?.Cancel();
+                var query = SearchTextNormalizer.Normalize(Text);
+                var match = ItemsSource?.OfType<PluginHost>().FirstOrDefault(p => p.SearchText.Contains(query));
+                if (query.Length == 0 || match == null)
+                {
+                    return;
+                }
+
+                _currentQueryNormalized = query;
+                CollectionViewSource.GetDefaultView(ItemsSource).Refresh();
+                SetCurrentValue(SelectedItemProperty, match);
+            }
+
+            SetCurrentValue(IsDropDownOpenProperty, false);
+            Submit();
+        }
+
+        private void Submit()
+        {
+            if (SelectedItem != null && SubmitCommand?.CanExecute(null) == true)
+            {
+                SubmitCommand.Execute(null);
             }
         }
 

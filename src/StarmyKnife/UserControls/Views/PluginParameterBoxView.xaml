@@ -7,7 +7,6 @@
              xmlns:properties="clr-namespace:StarmyKnife.Properties"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
-             Style="{StaticResource BaseUserControlStyle}"
              mc:Ignorable="d" d:DesignHeight="100" d:DesignWidth="200"
              d:DataContext="{d:DesignInstance vm:PluginParameterBoxViewModel}">
     <UserControl.Resources>
@@ -24,16 +23,24 @@
             <local:NumericPluginParameterView />
         </DataTemplate>
     </UserControl.Resources>
-    <Border BorderBrush="{DynamicResource MahApps.Brushes.ThemeForeground}"
-            Margin="{StaticResource XXSmallTopMargin}"
-            Padding="{StaticResource XSmallLeftTopRightBottomMargin}"
-            BorderThickness="1"
-            CornerRadius="5">
+    <!-- The handle comes first in the tab order of the box, then the check box -->
+    <Border KeyboardNavigation.TabNavigation="Local">
         <Border.Style>
             <Style TargetType="Border">
-                <Setter Property="Background" Value="Transparent" />
-                <Setter Property="Opacity" Value="1" />
+                <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.ThemeBackground}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource PanelBorder}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="CornerRadius" Value="4" />
+                <Setter Property="Padding" Value="8,4,8,8" />
+                <Setter Property="Margin" Value="0,8,0,0" />
                 <Style.Triggers>
+                    <!-- Box of a single plugin page: the plugin is already shown above it, so only its parameters are needed -->
+                    <DataTrigger Binding="{Binding IsDeletable}" Value="False">
+                        <Setter Property="Background" Value="Transparent" />
+                        <Setter Property="BorderThickness" Value="0" />
+                        <Setter Property="Padding" Value="0" />
+                        <Setter Property="Margin" Value="0,4,0,0" />
+                    </DataTrigger>
                     <DataTrigger Binding="{Binding IsEnabled}" Value="False">
                         <Setter Property="Background" Value="{DynamicResource PluginParameterBoxDisabledBackground}" />
                         <Setter Property="Opacity" Value="{DynamicResource PluginParameterBoxDisabledOpacity}" />
@@ -41,73 +48,74 @@
                 </Style.Triggers>
             </Style>
         </Border.Style>
-        <Grid>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="*" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-            </Grid.RowDefinitions>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="25"/>
-                <ColumnDefinition Width="25"/>
-                <ColumnDefinition Width="25"/>
-                <ColumnDefinition Width="25"/>
-            </Grid.ColumnDefinitions>
-            <Label Grid.Row="0" Grid.Column="0"
-                   ToolTip="{Binding HelpText}"
-                   ToolTipService.IsEnabled="{Binding HasHelpText}">
-                <TextBlock Text="{Binding Name}" FontWeight="Bold">
-                    <TextBlock.Style>
-                        <Style TargetType="TextBlock">
-                            <Setter Property="TextDecorations" Value="{x:Null}" />
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding HasHelpText}" Value="True">
-                                    <Setter Property="TextDecorations" Value="{x:Static TextDecorations.Underline}" />
-                                </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </TextBlock.Style>
-                </TextBlock>
-            </Label>
-            <CheckBox Grid.Row="0" Grid.Column="1"
-                      IsChecked="{Binding IsEnabled}"
-                      Visibility="{Binding DisabledCheckboxVisibility}"
-                      VerticalAlignment="Center"
-                      HorizontalAlignment="Center" />
-            <Button Grid.Row="0" Grid.Column="2" Width="25"
-                Command="{Binding DataContext.MoveUpPluginBoxCommand, RelativeSource={RelativeSource AncestorType=UserControl,AncestorLevel=2}, FallbackValue={x:Null}}"
-                CommandParameter="{Binding}"
-                Visibility="{Binding MoveButtonVisibility}"
-                IsEnabled="{Binding CanMoveUp}">
-                <materialDesign:PackIcon Kind="ArrowUp" Cursor="Hand" />
-            </Button>
-            <Button Grid.Row="0" Grid.Column="3" Width="25"
-                Command="{Binding DataContext.MoveDownPluginBoxCommand, RelativeSource={RelativeSource AncestorType=UserControl,AncestorLevel=2}, FallbackValue={x:Null}}"
-                CommandParameter="{Binding}"
-                Visibility="{Binding MoveButtonVisibility}"
-                IsEnabled="{Binding CanMoveDown}">
-                <materialDesign:PackIcon Kind="ArrowDown" Cursor="Hand" />
-            </Button>
-            <Button Grid.Row="0" Grid.Column="4" Width="25"
-                Command="{Binding DataContext.DeletePluginBoxCommand, RelativeSource={RelativeSource AncestorType=UserControl,AncestorLevel=2}, FallbackValue={x:Null}}"
-                CommandParameter="{Binding}"
-                Visibility="{Binding DeleteButtonVisibility}">
-                <materialDesign:PackIcon Kind="TrashCanOutline" Cursor="Hand" />
-            </Button>
-            <ItemsControl Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="5" ItemsSource="{Binding ParametersViewModels}">
-                <ItemsControl.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <StackPanel Orientation="Vertical" />
-                    </ItemsPanelTemplate>
-                </ItemsControl.ItemsPanel>
-            </ItemsControl>
-            <Label Grid.Row="2"
-                   Grid.Column="0"
-                   Grid.ColumnSpan="5"
-                   Content="{x:Static properties:Resources.Common_NoParameters}"
-                   FontStyle="Italic"
-                   Visibility="{Binding NoParametersLabelVisibility}" />
-        </Grid>
+        <StackPanel>
+            <DockPanel Visibility="{Binding DeleteButtonVisibility}">
+                <Button DockPanel.Dock="Right"
+                        Style="{StaticResource IconButtonStyle}"
+                        Command="{Binding DataContext.DeletePluginBoxCommand, RelativeSource={RelativeSource AncestorType=UserControl,AncestorLevel=2}, FallbackValue={x:Null}}"
+                        CommandParameter="{Binding}"
+                        Visibility="{Binding DeleteButtonVisibility}"
+                        AutomationProperties.Name="{x:Static properties:Resources.PluginBox_Delete}"
+                        ToolTip="{x:Static properties:Resources.PluginBox_Delete}">
+                    <materialDesign:PackIcon Kind="TrashCanOutline" />
+                </Button>
+                <Thumb Style="{StaticResource DragHandleStyle}"
+                       Visibility="{Binding MoveHandleVisibility}"
+                       Focusable="True"
+                       KeyboardNavigation.TabIndex="0"
+                       AutomationProperties.Name="{x:Static properties:Resources.PluginBox_Move}"
+                       ToolTip="{x:Static properties:Resources.PluginBox_MoveToolTip}">
+                    <Thumb.Template>
+                        <ControlTemplate TargetType="Thumb">
+                            <Border Background="Transparent" Padding="0,4,4,4">
+                                <materialDesign:PackIcon Kind="DragVertical" Width="20" Height="20" Foreground="{DynamicResource SecondaryText}" />
+                            </Border>
+                        </ControlTemplate>
+                    </Thumb.Template>
+                </Thumb>
+                <CheckBox IsChecked="{Binding IsEnabled}"
+                          Visibility="{Binding DisabledCheckboxVisibility}"
+                          AutomationProperties.Name="{x:Static properties:Resources.PluginBox_Enabled}"
+                          ToolTip="{x:Static properties:Resources.PluginBox_Enabled}"
+                          KeyboardNavigation.TabIndex="1"
+                          MinWidth="0"
+                          Margin="0,0,8,0"
+                          VerticalAlignment="Center" />
+                <!-- The name can be dragged too: a larger target is easier to grab -->
+                <Thumb Style="{StaticResource DragHandleStyle}" AutomationProperties.Name="{Binding Name}">
+                    <Thumb.Template>
+                        <ControlTemplate TargetType="Thumb">
+                            <DockPanel Background="Transparent"
+                                       LastChildFill="False"
+                                       ToolTip="{Binding HelpText}"
+                                       ToolTipService.IsEnabled="{Binding HasHelpText}"
+                                       ToolTipService.InitialShowDelay="200">
+                                <materialDesign:PackIcon DockPanel.Dock="Right" Kind="HelpCircleOutline" Style="{StaticResource HelpIconStyle}" />
+                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextWrapping="Wrap" VerticalAlignment="Center" />
+                            </DockPanel>
+                        </ControlTemplate>
+                    </Thumb.Template>
+                </Thumb>
+            </DockPanel>
+            <TextBlock Text="{Binding HelpText}">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock" BasedOn="{StaticResource HintTextStyle}">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding HasHelpText}" Value="False">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding IsDeletable}" Value="True">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+            <ItemsControl ItemsSource="{Binding ParametersViewModels}" Grid.IsSharedSizeScope="True" Focusable="False" />
+            <TextBlock Text="{x:Static properties:Resources.Common_NoParameters}"
+                       Style="{StaticResource HintTextStyle}"
+                       Margin="0,4,0,0"
+                       Visibility="{Binding NoParametersLabelVisibility}" />
+        </StackPanel>
     </Border>
 </UserControl>

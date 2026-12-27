@@ -10,6 +10,7 @@ using Prism.Mvvm;
 using Prism.Regions;
 
 using StarmyKnife.Constants;
+using StarmyKnife.Models;
 using StarmyKnife.Properties;
 
 namespace StarmyKnife.ViewModels;
@@ -17,6 +18,7 @@ namespace StarmyKnife.ViewModels;
 public class ShellViewModel : BindableBase
 {
     private readonly IRegionManager _regionManager;
+    private readonly UserSettings _userSettings;
     private IRegionNavigationService _navigationService;
     private HamburgerMenuItem _selectedMenuItem;
     private HamburgerMenuItem _selectedOptionsMenuItem;
@@ -66,9 +68,23 @@ public class ShellViewModel : BindableBase
 
     public ICommand OptionsMenuItemInvokedCommand => _optionsMenuItemInvokedCommand ?? (_optionsMenuItemInvokedCommand = new DelegateCommand(OnOptionsMenuItemInvoked));
 
-    public ShellViewModel(IRegionManager regionManager)
+    public bool IsNavigationPaneOpen
+    {
+        get { return _userSettings.IsNavigationPaneOpen; }
+        set
+        {
+            if (value != _userSettings.IsNavigationPaneOpen)
+            {
+                _userSettings.IsNavigationPaneOpen = value;
+                RaisePropertyChanged();
+            }
+        }
+    }
+
+    public ShellViewModel(IRegionManager regionManager, UserSettings userSettings)
     {
         _regionManager = regionManager;
+        _userSettings = userSettings;
     }
 
     private void OnLoaded()
@@ -76,6 +92,9 @@ public class ShellViewModel : BindableBase
         _navigationService = _regionManager.Regions[Regions.Main].NavigationService;
         _navigationService.Navigated += OnNavigated;
         SelectedMenuItem = MenuItems.First();
+
+        // The window is created before the user settings are restored
+        RaisePropertyChanged(nameof(IsNavigationPaneOpen));
     }
 
     private void OnUnloaded()

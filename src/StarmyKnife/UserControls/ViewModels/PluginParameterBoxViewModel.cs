@@ -18,8 +18,6 @@ namespace StarmyKnife.UserControls.ViewModels
         private readonly PluginHost _pluginHost;
         private readonly PluginParameterCollection _parameters;
         private List<PluginParameterViewModelBase> _parameterViewModels;
-        private bool _canMoveUp;
-        private bool _canMoveDown;
         private bool _isEnabled;
 
         public ObservableCollection<PluginParameterViewModelBase> ParametersViewModels
@@ -37,7 +35,7 @@ namespace StarmyKnife.UserControls.ViewModels
         public IPlugin Plugin => _pluginHost.Plugin;
         public PluginParameterCollection Parameters => _parameters;
 
-        public string Name => $"[{_pluginHost.Name}]";
+        public string Name => _pluginHost.Name;
 
         public bool IsDeletable { get; set; } = false;
 
@@ -61,24 +59,12 @@ namespace StarmyKnife.UserControls.ViewModels
 
         public bool IsMovable { get; set; } = false;
 
-        public Visibility MoveButtonVisibility
+        public Visibility MoveHandleVisibility
         {
             get
             {
                 return IsMovable ? Visibility.Visible : Visibility.Collapsed;
             }
-        }
-
-        public bool CanMoveUp
-        {
-            get { return _canMoveUp; }
-            set { SetProperty(ref _canMoveUp, value); }
-        }
-
-        public bool CanMoveDown
-        {
-            get { return _canMoveDown; }
-            set { SetProperty(ref _canMoveDown, value); }
         }
 
         public bool IsEnabled
@@ -95,7 +81,8 @@ namespace StarmyKnife.UserControls.ViewModels
         {
             get
             {
-                return _parameterViewModels.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+                // In a chain, a box without parameters is clear enough without the label
+                return _parameterViewModels.Count == 0 && !IsDeletable ? Visibility.Visible : Visibility.Collapsed;
             }
         }
 

@@ -2,73 +2,68 @@
     x:Class="StarmyKnife.Views.GeneratorPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
     xmlns:vm="clr-namespace:StarmyKnife.ViewModels"
     xmlns:uc="clr-namespace:StarmyKnife.UserControls.Views"
-    xmlns:ucvm="clr-namespace:StarmyKnife.UserControls.ViewModels"
-    xmlns:converters="clr-namespace:StarmyKnife.Converters"
+    xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+    xmlns:behaviors="clr-namespace:StarmyKnife.Behaviors"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:properties="clr-namespace:StarmyKnife.Properties"
-    xmlns:behaviors="clr-namespace:StarmyKnife.Behaviors"
     Style="{StaticResource BaseUserControlStyle}"
     mc:Ignorable="d"
     d:DataContext="{d:DesignInstance vm:GeneratorViewModel}"
-    d:DesignHeight="450" d:DesignWidth="800">
-    <UserControl.Resources>
-        <converters:ErrorsToStringConverter x:Key="ErrorsToStringConverter" />
-    </UserControl.Resources>
-    <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="48" />
-            <RowDefinition Height="*" />
-        </Grid.RowDefinitions>
-        <TextBlock
-            Style="{StaticResource PageTitleStyle}"
-            Margin="{StaticResource MediumLeftMargin}"
-            Text="{x:Static properties:Resources.GeneratorPageTitle}" />
-        <Grid
-            Grid.Row="1"
-            Margin="{StaticResource MediumLeftRightMargin}">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="*" />
-            </Grid.RowDefinitions>
+    d:DesignHeight="600" d:DesignWidth="900">
+    <UserControl.InputBindings>
+        <KeyBinding Gesture="Ctrl+Enter" Command="{Binding GenerateCommand}" />
+    </UserControl.InputBindings>
+    <HeaderedContentControl Style="{StaticResource PageStyle}"
+                            Header="{x:Static properties:Resources.GeneratorPageTitle}"
+                            Tag="{x:Static properties:Resources.GeneratorPageDescription}">
+        <Grid>
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="4*"/>
-                <ColumnDefinition Width="6*"/>
+                <ColumnDefinition Width="4*" MinWidth="160" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="6*" MinWidth="160" />
             </Grid.ColumnDefinitions>
-            <StackPanel Grid.Row="0" Grid.Column="0" Grid.RowSpan="2">
-                <ComboBox ItemsSource="{Binding AvailablePlugins}"
-                      SelectedItem="{Binding SelectedPlugin}"
-                      DisplayMemberPath="Name" />
-                <uc:PluginParameterBoxView Grid.Row="1"
-                                       Grid.Column="0"
-                                       DataContext="{Binding PluginBox}" />
-                <Label Content="{x:Static properties:Resources.Generator_NumberOfGeneration}" />
-                <uc:NumericTextBox Text="{Binding NumberOfGeneration, UpdateSourceTrigger=PropertyChanged, ValidatesOnNotifyDataErrors=True}" IsInteger="True">
-                    <uc:NumericTextBox.ToolTip>
-                        <MultiBinding Converter="{StaticResource ErrorsToStringConverter}">
-                            <Binding Path="(Validation.Errors)" RelativeSource="{RelativeSource Self}"/>
-                        </MultiBinding>
-                    </uc:NumericTextBox.ToolTip>
-                </uc:NumericTextBox>
-                <Button Content="{x:Static properties:Resources.Generator_GenerateButton}"
-                    Command="{Binding GenerateCommand}" />
-            </StackPanel>
-            <uc:ClipboardButton Grid.Row="0"
-                                Grid.Column="1"
-                                Width="30"
-                                HorizontalAlignment="Left"
-                                CopyText="{Binding Output}" />
-            <TextBox Grid.Row="1"
-                     Grid.Column="1"
-                     Text="{Binding Output}"
-                     TextWrapping="Wrap"
-                     IsReadOnly="True"
-                     FontFamily="{Binding IOFontFamily}"
-                     FontSize="{Binding IOFontSize}"
-                     behaviors:CopyToClipboardOnClickBehavior.IsEnabled="{Binding ClickOutputToCopy}" />
+            <GridSplitter Grid.Column="1" Style="{StaticResource ColumnSplitterStyle}" />
+            <Border Grid.Column="0" Style="{StaticResource PanelStyle}">
+                <DockPanel>
+                    <Button DockPanel.Dock="Bottom"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            Margin="0,12,0,0"
+                            Content="{x:Static properties:Resources.Generator_GenerateButton}"
+                            ToolTip="{x:Static properties:Resources.Common_RunShortcutToolTip}"
+                            Command="{Binding GenerateCommand}" />
+                    <StackPanel DockPanel.Dock="Bottom">
+                        <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{x:Static properties:Resources.Generator_NumberOfGeneration}" />
+                        <uc:NumericTextBox AutomationProperties.Name="{x:Static properties:Resources.Generator_NumberOfGeneration}"
+                                           Text="{Binding NumberOfGeneration, UpdateSourceTrigger=PropertyChanged, ValidatesOnNotifyDataErrors=True}"
+                                           IsInteger="True" />
+                    </StackPanel>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource SectionHeaderStyle}" Margin="0,0,0,8" Text="{x:Static properties:Resources.Generator_TypeLabel}" />
+                            <ComboBox AutomationProperties.Name="{x:Static properties:Resources.Generator_TypeLabel}"
+                                      ItemsSource="{Binding AvailablePlugins}"
+                                      SelectedItem="{Binding SelectedPlugin}"
+                                      DisplayMemberPath="Name" />
+                            <TextBlock Style="{StaticResource SectionHeaderStyle}" Margin="0,16,0,0" Text="{x:Static properties:Resources.Common_Parameters}" />
+                            <uc:PluginParameterBoxView DataContext="{Binding PluginBox}" />
+                        </StackPanel>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+            <DockPanel Grid.Column="2">
+                <DockPanel DockPanel.Dock="Top" Margin="0,0,0,4" MinHeight="28">
+                        <uc:ClipboardButton DockPanel.Dock="Right" CopyText="{Binding Output}" />
+                    <TextBlock Style="{StaticResource SectionHeaderStyle}" Text="{x:Static properties:Resources.Common_Output}" />
+                </DockPanel>
+                <TextBox Text="{Binding Output, Mode=OneWay}"
+                         Style="{StaticResource IOTextBoxStyle}"
+                         AutomationProperties.Name="{x:Static properties:Resources.Common_Output}"
+                         IsReadOnly="True"
+                         behaviors:CopyToClipboardOnClickBehavior.IsEnabled="{Binding ClickOutputToCopy}" />
+            </DockPanel>
         </Grid>
-    </Grid>
+    </HeaderedContentControl>
 </UserControl>
