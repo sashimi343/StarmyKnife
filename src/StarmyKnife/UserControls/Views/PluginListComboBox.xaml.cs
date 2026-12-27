@@ -31,6 +31,20 @@ namespace StarmyKnife.UserControls.Views
             this.Loaded += OnLoaded;
         }
 
+        protected override void OnPropertyChanged(DependencyPropertyChangedEventArgs e)
+        {
+            base.OnPropertyChanged(e);
+
+            // Clear the selection when the text is edited. Otherwise, refreshing the filter makes
+            // ComboBox overwrite the text being typed with the name of the selected plugin.
+            // This must be done here, not in TextBox.TextChanged: ComboBox does not touch the text
+            // on selection changes only while it is updating the Text property.
+            if (e.Property == TextProperty && SelectedItem is PluginHost selected && Text != selected.Name)
+            {
+                SetCurrentValue(SelectedItemProperty, null);
+            }
+        }
+
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
             // 同一 Loaded が複数回呼ばれても二重登録しない
