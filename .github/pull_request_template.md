@@ -2,7 +2,7 @@
 
 <!--
 タイトルは英語で、利用者から見た変更を1文で書く（CHANGELOG.md の下書きになる）。
-変更種別のラベルを1つだけ付ける: added（新機能） / changed（既存機能の変更・改善） / fixed（不具合修正） / internal（利用者に見えない変更）
+変更種別のラベルを付ける（任意。無ければ CHANGELOG.md では Changed になる）: added（新機能） / changed（既存機能の変更・改善） / fixed（不具合修正） / internal（利用者に見えない変更。CHANGELOG.md に載せない）
 -->
 
 ## 概要

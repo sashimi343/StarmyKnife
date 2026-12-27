@@ -54,7 +54,7 @@ int Prepare(string versionText)
     Edit(ChangelogPath, (text, nl) =>
     {
         var section = $"## [{version}] - {DateTime.Now:yyyy-MM-dd}{nl}{nl}"
-            + (items.Count > 0 ? string.Join(nl, items) : "<!-- No pull request with a label of the changelog. Write the changes here, or the check fails. -->")
+            + (items.Count > 0 ? string.Join(nl, items) : "<!-- No pull request to list (all are labeled internal, or none was merged). Write the changes here, or the check fails. -->")
             + nl + nl;
         var first = text.IndexOf("\n## [", StringComparison.Ordinal);
         return first < 0 ? text.TrimEnd() + nl + nl + section : text[..(first + 1)] + section + text[(first + 1)..];
