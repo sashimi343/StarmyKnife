@@ -48,6 +48,7 @@ namespace StarmyKnife.Tests.xUnit.Helpers
             // App Services
             container.RegisterType<IThemeSelectorService, ThemeSelectorService>();
             container.RegisterType<ISystemService, SystemService>();
+            container.RegisterType<IMessageService, MessageService>();
             container.RegisterType<IPersistAndRestoreService, PersistAndRestoreService>();
             container.RegisterType<IApplicationInfoService, ApplicationInfoService>();
             container.RegisterType<IAppPropertiesWrapper, AppPropertiesWrapper>();

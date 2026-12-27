@@ -7,6 +7,7 @@ using System.Windows;
 
 using Prism.Mvvm;
 
+using StarmyKnife.Contracts.Services;
 using StarmyKnife.Core.Contracts.Services;
 using StarmyKnife.Core.Models;
 using StarmyKnife.PluginInterfaces;
@@ -27,17 +28,19 @@ public class ListConverterViewModel : BindableBase, INotifyDataErrorInfo
     private readonly ErrorsContainer<string> _errors;
     private readonly IPluginLoaderService _pluginLoader;
     private readonly UserSettings _userSettings;
+    private readonly IMessageService _messageService;
     private readonly ObservableCollection<PluginHost> _availablePlugins;
     private readonly ObservableCollection<PluginParameterBoxViewModel> _pluginBoxes;
     private PluginHost _selectedPlugin;
     private readonly ObservableCollection<ListConverterItem> _items;
 
-    public ListConverterViewModel(IPluginLoaderService pluginLoader, IEventAggregator eventAggregator, UserSettings userSettings)
+    public ListConverterViewModel(IPluginLoaderService pluginLoader, IEventAggregator eventAggregator, UserSettings userSettings, IMessageService messageService)
     {
         _eventAggregator = eventAggregator;
         _errors = new ErrorsContainer<string>(OnErrorsChanged);
         _pluginLoader = pluginLoader;
         _userSettings = userSettings;
+        _messageService = messageService;
         _eventAggregator.GetEvent<UserSettingsChangedEvent>().Subscribe(OnUserSettingsChanged);
 
         _availablePlugins = new ObservableCollection<PluginHost>();
@@ -200,11 +203,11 @@ public class ListConverterViewModel : BindableBase, INotifyDataErrorInfo
             var conversionSuccess = Convert(Items[i]);
             if (!conversionSuccess)
             {
-                MessageBox.Show(BuildConversionErrorMessage(i), "Conversion Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+                _messageService.Show(BuildConversionErrorMessage(i), "Conversion Error", MessageBoxImage.Warning);
                 errorsCount++;
                 if (errorsCount > ErrorCountLimit)
                 {
-                    MessageBox.Show("Too many errors occurred. Stopping further conversions.", "Conversion Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    _messageService.Show("Too many errors occurred. Stopping further conversions.", "Conversion Error", MessageBoxImage.Warning);
                     break;
                 }
             }

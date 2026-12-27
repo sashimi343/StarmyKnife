@@ -3,6 +3,7 @@
 using Prism.Commands;
 using Prism.Mvvm;
 
+using StarmyKnife.Contracts.Services;
 using StarmyKnife.Core.Contracts.Models;
 using StarmyKnife.Core.Models;
 using StarmyKnife.Events;
@@ -20,6 +21,7 @@ public class XPathFinderViewModel : BindableBase
 
     private readonly UserSettings _userSettings;
     private readonly IEventAggregator _eventAggregator;
+    private readonly IMessageService _messageService;
     private PathType _selectedPathType;
     private string _inputXml;
     private string _selectedXPath;
@@ -29,10 +31,11 @@ public class XPathFinderViewModel : BindableBase
     private readonly XPathSearchTextHistories _xPathSearchTextHistories;
     private readonly JsonPathSearchTextHistories _jsonPathSearchTextHistories;
 
-    public XPathFinderViewModel(UserSettings userSettings, IEventAggregator eventAggregator)
+    public XPathFinderViewModel(UserSettings userSettings, IEventAggregator eventAggregator, IMessageService messageService)
     {
         _userSettings = userSettings;
         _eventAggregator = eventAggregator;
+        _messageService = messageService;
         _xPathSearchTextHistories = new XPathSearchTextHistories(userSettings);
         _jsonPathSearchTextHistories = new JsonPathSearchTextHistories(userSettings);
 
@@ -99,7 +102,7 @@ public class XPathFinderViewModel : BindableBase
         var searcher = GetPathSearcher();
         if (!searcher.TryLoadInput(InputXml, out var error))
         {
-            MessageBox.Show(error, "Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+            _messageService.Show(error, "Error", MessageBoxImage.Warning);
             SearchResults.Clear();
             return;
         }
@@ -118,7 +121,7 @@ public class XPathFinderViewModel : BindableBase
         }
         catch (Exception ex)
         {
-            MessageBox.Show("Error while searching data: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+            _messageService.Show("Error while searching data: " + ex.Message, "Error", MessageBoxImage.Warning);
             SearchResults.Clear();
         }
     }

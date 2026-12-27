@@ -1,6 +1,7 @@
 ﻿using Prism.Commands;
 using Prism.Events;
 using Prism.Mvvm;
+using StarmyKnife.Contracts.Services;
 using StarmyKnife.Core.Contracts.Services;
 using StarmyKnife.Core.Models;
 using StarmyKnife.PluginInterfaces;
@@ -12,7 +13,6 @@ using System.Collections;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Text;
-using System.Windows;
 using System.Windows.Media;
 
 namespace StarmyKnife.ViewModels;
@@ -20,14 +20,16 @@ namespace StarmyKnife.ViewModels;
 public class GeneratorViewModel : SinglePluginPageViewModelBase<IGenerator>
 {
     private readonly UserSettings _userSettings;
+    private readonly IMessageService _messageService;
     private int _numberOfGeneration;
     private string _output;
 
-    public GeneratorViewModel(IPluginLoaderService pluginLoader, IEventAggregator eventAggregator, UserSettings userSettings) : base(pluginLoader, eventAggregator)
+    public GeneratorViewModel(IPluginLoaderService pluginLoader, IEventAggregator eventAggregator, UserSettings userSettings, IMessageService messageService) : base(pluginLoader, eventAggregator)
     {
         GenerateCommand = new DelegateCommand(Generate, () => !HasErrors);
         NumberOfGeneration = 1;
         _userSettings = userSettings;
+        _messageService = messageService;
 
         EventAggregator.GetEvent<UserSettingsChangedEvent>().Subscribe(OnUserSettingsChanged);
     }
@@ -87,7 +89,7 @@ public class GeneratorViewModel : SinglePluginPageViewModelBase<IGenerator>
         catch (Exception ex)
         {
             Output = "";
-            MessageBox.Show(string.Format(Properties.Resources.Generator_ErrorWhileGeneratingString, ex.Message));
+            _messageService.Show(string.Format(Properties.Resources.Generator_ErrorWhileGeneratingString, ex.Message));
         }
 
     }
