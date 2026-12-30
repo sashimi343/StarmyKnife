@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 
+## [1.3.0.0] - 2026-12-30
+
+### Fixed
+
+* Fix numeric text boxes accepting digits before a minus sign ([#2](https://github.com/sashimi343/StarmyKnife/pull/2))
+* Fix plugin search box not letting you clear or replace the selected plugin name ([#3](https://github.com/sashimi343/StarmyKnife/pull/3))
+
+### Changed
+
+* Redesign the UI for clearer layout and faster operation ([#5](https://github.com/sashimi343/StarmyKnife/pull/5))
+
 ## [1.2.3.0] - 2026-12-19
 
 ### Fixed
